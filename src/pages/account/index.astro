@@ -28,7 +28,7 @@ import Icon from '../../components/Icon.astro';
         <label class="profile-row"><span class="profile-label">手機號碼</span><input name="phone" type="tel" autocomplete="tel" class="field" /></label>
         <AddressFields group="contact" title="聯絡地址" />
         <AddressFields group="shipping" title="配送地址" />
-        <div class="profile-row -mt-1"><span></span><button class="button w-[165px] store:w-[160px]">確定修改</button></div>
+        <div class="profile-row -mt-1"><span></span><button type="submit" disabled class="button w-[165px] store:w-[160px]">確定修改</button></div>
         <p role="status" class="feedback absolute top-full mt-2"></p>
       </form>
       <h2 class="profile-heading mt-12">修改密碼</h2>
@@ -36,7 +36,7 @@ import Icon from '../../components/Icon.astro';
         <label class="profile-row"><span class="profile-label">舊密碼</span><input type="password" name="old" autocomplete="current-password" required class="field" /></label>
         <label class="profile-row"><span class="profile-label">新密碼</span><input type="password" name="next" autocomplete="new-password" minlength="8" required class="field" /></label>
         <label class="profile-row"><span class="profile-label">確認密碼</span><input type="password" name="confirm" autocomplete="new-password" required class="field" /></label>
-        <div class="profile-row -mt-1"><span></span><button class="button w-[165px] store:w-[160px]">變更密碼</button></div>
+        <div class="profile-row -mt-1"><span></span><button type="submit" disabled class="button w-[165px] store:w-[160px]">變更密碼</button></div>
         <p role="status" class="feedback absolute top-full mt-2"></p>
       </form>
     </div>
@@ -81,4 +81,6 @@ import Icon from '../../components/Icon.astro';
     status.textContent = '變更流程示範完成。此展示站無帳號驗證服務。';
     password.reset();
   });
+  profile?.querySelector('button[type="submit"]')?.removeAttribute('disabled');
+  password?.querySelector('button[type="submit"]')?.removeAttribute('disabled');
 </script>

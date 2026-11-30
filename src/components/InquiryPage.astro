@@ -16,7 +16,7 @@ const title = training ? '免費線上保養課程' : '聯絡我們';
         <label class="block">姓名<input name="name" autocomplete="name" class="field mt-1" required /></label>
         <label class="block">電子信箱<input name="email" type="email" autocomplete="email" class="field mt-1" required /></label>
         {training ? <label class="block">有興趣的主題<select name="topic" class="field mt-1"><option>香水存放</option><option>瓶身清潔與回收</option><option>認識香調</option></select></label> : <label class="block">留言<textarea name="message" rows="4" class="field mt-1" required></textarea></label>}
-        <button class="button" type="submit">{training ? '登記課程' : '儲存留言'}</button>
+        <button class="button" type="submit" disabled>{training ? '登記課程' : '儲存留言'}</button>
         <p class="feedback" role="status"></p>
       </form>
     </div>
@@ -38,4 +38,5 @@ const title = training ? '免費線上保養課程' : '聯絡我們';
       status.textContent = '無法儲存，請再試一次。';
     }
   });
+  form?.querySelector('button[type="submit"]')?.removeAttribute('disabled');
 </script>

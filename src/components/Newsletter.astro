@@ -8,7 +8,7 @@ import { photo } from '../data/catalog';
     <form method="post" class="flex h-[60px] max-w-copy overflow-hidden rounded-field border-2 border-brand bg-white focus-within:ring-2 focus-within:ring-brand/40">
       <label for="newsletter-email" class="sr-only">訂閱電子信箱</label>
       <input id="newsletter-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required class="min-w-0 flex-1 px-3 text-body font-medium placeholder:text-muted focus:outline-none store:px-4" />
-      <button class="w-[37.5%] shrink-0 bg-brand text-body font-medium text-white transition-colors hover:bg-brand-hover" lang="en">Subscribe</button>
+      <button type="submit" disabled class="w-[37.5%] shrink-0 bg-brand text-body font-medium text-white transition-colors hover:bg-brand-hover" lang="en">Subscribe</button>
     </form>
     <p class="feedback mt-2 max-w-copy" role="status"></p>
   </div>
@@ -34,4 +34,5 @@ import { photo } from '../data/catalog';
       status.textContent = '無法登記，請再試一次。';
     }
   });
+  section?.querySelector('button[type="submit"]')?.removeAttribute('disabled');
 </script>

@@ -10,7 +10,7 @@ import Site from '../layouts/Site.astro';
         <label>收件人<input class="field mt-1" autocomplete="shipping name" name="name" required /></label>
         <label>聯絡信箱<input class="field mt-1" type="email" autocomplete="email" name="email" required /></label>
         <label>配送地址<input class="field mt-1" autocomplete="shipping street-address" name="address" required /></label>
-        <button type="submit" class="button justify-self-start">建立示範訂單</button>
+        <button type="submit" disabled class="button justify-self-start">建立示範訂單</button>
         <p role="status" class="feedback"></p>
       </form>
       <aside aria-label="訂單摘要" class="self-start bg-panel/45 p-5">
