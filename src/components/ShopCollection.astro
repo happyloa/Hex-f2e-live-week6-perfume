@@ -1,0 +1,119 @@
+---
+import Site from '../layouts/Site.astro';
+import Icon from './Icon.astro';
+interface Props { mode: 'cart' | 'wishlist' }
+const { mode } = Astro.props;
+const isCart = mode === 'cart';
+const title = isCart ? '購物車' : '我的收藏';
+---
+<Site {title} brandNav>
+  <section data-collection={mode} class="shell py-10 store:py-20">
+    <h1 class="section-title mb-6 border-b border-panel pb-4">{title}</h1>
+    <ul data-items class="divide-y divide-panel"></ul>
+    <div data-empty class="max-w-copy py-6">
+      <p>{isCart ? '購物車目前沒有商品。' : '你還沒有收藏商品。'}</p>
+      <a href="/products/" class="button mt-5">探索商品</a>
+    </div>
+    {isCart && <div data-summary hidden class="ml-auto mt-8 max-w-copy border-t border-panel pt-5">
+      <p class="flex justify-between text-lead"><span>小計</span><strong data-total></strong></p>
+      <a href="/checkout/" class="button mt-5 w-full">前往結帳</a>
+    </div>}
+    <p class="feedback mt-4" role="status"></p>
+    <template>
+      <li class="grid grid-cols-[5rem_minmax(0,1fr)] gap-x-4 gap-y-3 py-5 sm:grid-cols-[7rem_minmax(0,1fr)_auto] sm:items-center sm:gap-x-grid">
+        <a data-link class="block aspect-square overflow-hidden bg-panel"><img data-image alt="" width="112" height="112" class="cover" /></a>
+        <div>
+          <p data-brand class="text-note text-muted" lang="en"></p>
+          <a data-link data-name class="block text-lead font-semibold hover:text-brand" lang="en"></a>
+          <p data-price class="font-light"></p>
+        </div>
+        <div class="col-start-2 flex flex-wrap items-center gap-x-4 gap-y-2 sm:col-start-3">
+          {isCart ? <label class="flex items-center gap-2 text-note">數量<input data-quantity type="number" min="1" max="99" step="1" required class="field w-18" /></label> :
+            <button type="button" data-add class="button button-outline" aria-label="加入購物車"><Icon name="cart" />加入購物車</button>}
+          <button type="button" data-remove class="text-brand hover:underline">移除</button>
+        </div>
+      </li>
+    </template>
+  </section>
+</Site>
+<script>
+  import { brandName, catalog, money, photo, productLink } from '../data/catalog';
+  import { cart, setQuantity, toggleWishlist, wishlist } from '../scripts/store';
+
+  const root = document.querySelector<HTMLElement>('[data-collection]');
+  const template = root?.querySelector<HTMLTemplateElement>('template');
+  const list = root?.querySelector('[data-items]');
+  const empty = root?.querySelector<HTMLElement>('[data-empty]');
+  const summary = root?.querySelector<HTMLElement>('[data-summary]');
+  const status = root?.querySelector('[role="status"]');
+  const isCart = root?.dataset.collection === 'cart';
+
+  function render() {
+    if (!template || !list || !empty) return;
+    const quantities = cart();
+    const items = isCart ? Object.keys(quantities) : wishlist();
+    const active = document.activeElement;
+    const focusedId = active instanceof HTMLInputElement ? active.dataset.item : undefined;
+    let total = 0;
+    const content = document.createDocumentFragment();
+    for (const id of items) {
+      const product = catalog.get(id);
+      if (!product) continue;
+      const row = template.content.cloneNode(true) as DocumentFragment;
+      const name = row.querySelector('[data-name]');
+      const brand = row.querySelector('[data-brand]');
+      const price = row.querySelector('[data-price]');
+      const image = row.querySelector<HTMLImageElement>('[data-image]');
+      const quantity = row.querySelector<HTMLInputElement>('[data-quantity]');
+      const add = row.querySelector<HTMLButtonElement>('[data-add]');
+      const remove = row.querySelector<HTMLButtonElement>('[data-remove]');
+      row.querySelectorAll<HTMLAnchorElement>('[data-link]').forEach((link) => { link.href = productLink(id); });
+      if (name) name.textContent = product.name;
+      if (brand) brand.textContent = brandName(product.brand);
+      if (price) price.textContent = money(product.price);
+      if (image) { image.src = photo(product.image); image.alt = product.name; }
+      if (quantity) {
+        quantity.value = String(quantities[id]);
+        quantity.dataset.item = id;
+        total += quantities[id] * product.price;
+      }
+      if (add) { add.dataset.add = id; add.disabled = product.soldOut ?? false; }
+      if (remove) { remove.dataset.remove = id; remove.setAttribute('aria-label', `移除 ${product.name}`); }
+      content.append(row);
+    }
+    const hasItems = content.childElementCount > 0;
+    empty.hidden = hasItems;
+    if (summary) summary.hidden = !hasItems;
+    const totalElement = summary?.querySelector('[data-total]');
+    if (totalElement) totalElement.textContent = money(total);
+    list.replaceChildren(content);
+    if (focusedId) list.querySelector<HTMLInputElement>(`[data-item="${CSS.escape(focusedId)}"]`)?.focus();
+  }
+
+  list?.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const id = event.target.closest<HTMLButtonElement>('button[data-remove]')?.dataset.remove;
+    if (!id) return;
+    try {
+      if (isCart) setQuantity(id, 0);
+      else toggleWishlist(id);
+      if (status) status.textContent = '已移除商品。';
+    } catch {
+      if (status) status.textContent = '無法更新，請再試一次。';
+    }
+  });
+  list?.addEventListener('change', (event) => {
+    const field = event.target;
+    if (!(field instanceof HTMLInputElement) || !field.dataset.item) return;
+    if (!field.reportValidity()) return;
+    try {
+      setQuantity(field.dataset.item, field.valueAsNumber);
+      if (status) status.textContent = '商品數量已更新。';
+    } catch {
+      if (status) status.textContent = '無法更新，請再試一次。';
+    }
+  });
+  document.addEventListener(`dperfume:${isCart ? 'commerce' : 'wishlist'}`, render);
+  window.addEventListener('storage', render);
+  render();
+</script>

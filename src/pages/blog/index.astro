@@ -1,0 +1,19 @@
+---
+import Site from '../../layouts/Site.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import { photo } from '../../data/catalog';
+---
+<Site title="香氛誌">
+  <section class="shell py-10 store:py-20">
+    <h1 class="section-title mb-8">香氛誌</h1>
+    <article class="grid items-center gap-5 store:grid-cols-2 store:gap-grid">
+      <a href="/blog/bottle-recycling/" class="group block h-[330px] overflow-hidden"><img src={photo('index9')} width="555" height="330" alt="香水空瓶" class="cover transition-transform duration-500 group-hover:scale-[1.025]" /></a>
+      <div>
+        <h2 class="section-title" lang="en">Bottle-Recycling</h2>
+        <p class="mt-2 font-light">用完的香水空瓶也能再次利用。了解回收前的清潔方式，以及瓶身與噴頭如何分類。</p>
+        <a class="text-link mt-4 inline-block" href="/blog/bottle-recycling/">查看全文</a>
+      </div>
+    </article>
+  </section>
+  <Newsletter />
+</Site>

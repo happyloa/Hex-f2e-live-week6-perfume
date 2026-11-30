@@ -1,0 +1,41 @@
+---
+import Site from '../layouts/Site.astro';
+import { photo } from '../data/catalog';
+interface Props { mode: 'contact' | 'training' }
+const { mode } = Astro.props;
+const training = mode === 'training';
+const title = training ? '免費線上保養課程' : '聯絡我們';
+---
+<Site {title}>
+  <section class="shell grid gap-8 py-10 store:grid-cols-2 store:gap-grid store:py-20">
+    <div class="h-[300px] store:h-[520px]"><img src={photo(training ? 'index5' : 'index9')} alt="" width="555" height="520" class="cover" /></div>
+    <div class="store:mx-auto store:w-full store:max-w-copy">
+      <h1 class="section-title mb-2">{title}</h1>
+      <p class="mb-5 font-light">{training ? '了解如何存放香水、清潔瓶身，以及讓香氛保持穩定。' : '想詢問香氛、訂單或瓶身回收？請留下你的問題。'}</p>
+      <form method="post" data-inquiry={mode} class="space-y-4">
+        <label class="block">姓名<input name="name" autocomplete="name" class="field mt-1" required /></label>
+        <label class="block">電子信箱<input name="email" type="email" autocomplete="email" class="field mt-1" required /></label>
+        {training ? <label class="block">有興趣的主題<select name="topic" class="field mt-1"><option>香水存放</option><option>瓶身清潔與回收</option><option>認識香調</option></select></label> : <label class="block">留言<textarea name="message" rows="4" class="field mt-1" required></textarea></label>}
+        <button class="button" type="submit">{training ? '登記課程' : '儲存留言'}</button>
+        <p class="feedback" role="status"></p>
+      </form>
+    </div>
+  </section>
+</Site>
+<script>
+  import { read, write } from '../scripts/store';
+  const form = document.querySelector<HTMLFormElement>('[data-inquiry]');
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const status = form.querySelector('[role="status"]');
+    const key = form.dataset.inquiry ?? 'contact';
+    if (!status) return;
+    try {
+      write(key, [...read<Record<string, FormDataEntryValue>[]>(key, []), Object.fromEntries(new FormData(form))]);
+      form.reset();
+      status.textContent = `${key === 'training' ? '課程登記' : '留言草稿'}已儲存在這個瀏覽器。`;
+    } catch {
+      status.textContent = '無法儲存，請再試一次。';
+    }
+  });
+</script>

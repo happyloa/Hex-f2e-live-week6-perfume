@@ -1,0 +1,44 @@
+---
+import AccountPage from '../../layouts/AccountPage.astro';
+---
+<AccountPage title="退／換貨申請" active="returns">
+  <p data-empty class="mb-5">建立示範訂單後，即可在這裡申請退／換貨。<a class="ml-2 text-link" href="/account/orders/">查詢訂單</a></p>
+  <form method="post" data-returns hidden class="max-w-copy space-y-4">
+    <label class="block">選擇訂單<select name="order" class="field mt-1" required></select></label>
+    <label class="block">申請類型<select name="type" class="field mt-1" required><option>退貨</option><option>換貨</option></select></label>
+    <label class="block">申請原因<textarea name="reason" class="field mt-1" rows="4" required></textarea></label>
+    <button type="submit" class="button">送出示範申請</button>
+    <p role="status" class="feedback"></p>
+  </form>
+</AccountPage>
+<script>
+  import { savedOrders } from '../../scripts/orders';
+  import { read, write } from '../../scripts/store';
+  const form = document.querySelector<HTMLFormElement>('[data-returns]');
+  const empty = document.querySelector<HTMLElement>('[data-empty]');
+  const select = form?.querySelector('select');
+  const orders = savedOrders();
+  if (form && empty && orders.length) {
+    form.hidden = false;
+    empty.hidden = true;
+    select?.replaceChildren(...orders.map((order) => new Option(order.id, order.id)));
+  }
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    const status = form.querySelector('[role="status"]');
+    if (!status || !orders.some((order) => order.id === data.order)) return;
+    try {
+      const requests = read<Record<string, FormDataEntryValue>[]>('returns', []);
+      if (requests.some((request) => request.order === data.order)) {
+        status.textContent = '這筆訂單已有示範申請。';
+        return;
+      }
+      write('returns', [...requests, data]);
+      form.reset();
+      status.textContent = '申請已儲存在這個瀏覽器。';
+    } catch {
+      status.textContent = '無法儲存，請再試一次。';
+    }
+  });
+</script>

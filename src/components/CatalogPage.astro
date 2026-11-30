@@ -1,0 +1,21 @@
+---
+import Site from '../layouts/Site.astro';
+import Newsletter from './Newsletter.astro';
+import ProductCard from './ProductCard.astro';
+import { brandName, type Product } from '../data/catalog';
+interface Props { items: Product[]; page?: number; brand?: string; prototype?: boolean }
+const { items, page = 1, brand, prototype = false } = Astro.props;
+const title = brand ? brandName(brand) : 'Product';
+---
+<Site title={title} brandNav activeBrand={brand}>
+  <section class="shell pt-[42px] pb-10 store:pt-20 store:pb-[60px]" aria-labelledby="catalog-title">
+    <h1 id="catalog-title" class:list={brand ? 'section-title mb-8' : 'sr-only'}>{title}</h1>
+    <div class="grid grid-cols-2 gap-x-gutter gap-y-7 store:grid-cols-4 store:gap-x-grid store:gap-y-14">
+      {items.map((product, index) => <ProductCard {product} {index} {prototype} />)}
+    </div>
+    {!brand && <nav class="mt-11 flex justify-center gap-5 text-lead store:mt-[76px]" aria-label="商品分頁">
+      {[1, 2, 3].map((n) => <a href={n === 1 ? '/products/' : `/products/page/${n}/`} aria-current={page === n ? 'page' : undefined} aria-label={`第 ${n} 頁`} class="grid min-w-[19px] place-items-center underline-offset-4 hover:text-brand aria-[current=page]:text-accent aria-[current=page]:underline">{n}</a>)}
+    </nav>}
+  </section>
+  <Newsletter />
+</Site>

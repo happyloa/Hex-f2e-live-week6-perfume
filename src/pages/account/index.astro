@@ -1,0 +1,84 @@
+---
+import Site from '../../layouts/Site.astro';
+import AccountNav from '../../components/AccountNav.astro';
+import AddressFields from '../../components/AddressFields.astro';
+import Icon from '../../components/Icon.astro';
+---
+<Site title="會員中心" brandNav member>
+  <div class="shell grid gap-10 py-10 store:grid-cols-[160fr_635fr_255fr] store:gap-grid store:pt-20 store:pb-[60px]">
+    <AccountNav />
+    <aside class="text-form store:col-start-3 store:row-start-1" aria-label="會員摘要">
+      <p class="flex items-center"><Icon name="user" class="mr-px text-ink" /><span>會員編碼</span><span class="ml-1 text-lead font-medium text-muted">T00020080615</span></p>
+      <dl class="mt-[18px] grid grid-cols-[95px_1fr] gap-y-4">
+        <dt><a href="/cart/" class="hover:text-brand">購物車</a></dt><dd>56</dd>
+        <dt><a href="/wishlist/" class="hover:text-brand">我的收藏</a></dt><dd>23</dd>
+        <dt><a href="/account/orders/" class="hover:text-brand">完成訂單</a></dt><dd>8</dd>
+        <dt>會員紅利</dt><dd>2680</dd>
+        <dt>邀請碼</dt><dd>TK2075</dd>
+      </dl>
+      <p class="text-note tracking-[-0.02em] text-[#a5a5a5] xl:whitespace-nowrap">新戶輸入邀請碼即可獲贈紅利點數1000點</p>
+    </aside>
+    <div class="store:col-start-2 store:row-start-1" data-member>
+      <h1 class="profile-heading">個人資料修改</h1>
+      <form method="post" data-profile class="relative mt-[13px] grid gap-5 text-form">
+        <div class="profile-row"><span>會員帳號</span><span data-member-email class="px-[11px] break-all">email@example.com</span></div>
+        <label class="profile-row"><span class="profile-label">會員姓名</span><input name="name" autocomplete="name" class="field" /></label>
+        <label class="profile-row"><span class="profile-label">會員性別</span><select name="gender" class="field w-[59px] px-[7px] text-form"><option>女</option><option>男</option><option>其他</option></select></label>
+        <label class="profile-row"><span class="profile-label">電子信箱</span><input name="email" type="email" autocomplete="email" class="field" placeholder="email@example.com" /></label>
+        <label class="profile-row"><span class="profile-label">手機號碼</span><input name="phone" type="tel" autocomplete="tel" class="field" /></label>
+        <AddressFields group="contact" title="聯絡地址" />
+        <AddressFields group="shipping" title="配送地址" />
+        <div class="profile-row -mt-1"><span></span><button class="button w-[165px] store:w-[160px]">確定修改</button></div>
+        <p role="status" class="feedback absolute top-full mt-2"></p>
+      </form>
+      <h2 class="profile-heading mt-12">修改密碼</h2>
+      <form method="post" data-password class="relative mt-[15px] grid gap-5 text-form">
+        <label class="profile-row"><span class="profile-label">舊密碼</span><input type="password" name="old" autocomplete="current-password" required class="field" /></label>
+        <label class="profile-row"><span class="profile-label">新密碼</span><input type="password" name="next" autocomplete="new-password" minlength="8" required class="field" /></label>
+        <label class="profile-row"><span class="profile-label">確認密碼</span><input type="password" name="confirm" autocomplete="new-password" required class="field" /></label>
+        <div class="profile-row -mt-1"><span></span><button class="button w-[165px] store:w-[160px]">變更密碼</button></div>
+        <p role="status" class="feedback absolute top-full mt-2"></p>
+      </form>
+    </div>
+  </div>
+</Site>
+<script>
+  import { read, write } from '../../scripts/store';
+
+  const account = read('session', '') || 'example';
+  const profile = document.querySelector<HTMLFormElement>('[data-profile]');
+  const password = document.querySelector<HTMLFormElement>('[data-password]');
+  const accountText = document.querySelector('[data-member-email]');
+  if (accountText && account !== 'example') accountText.textContent = account;
+
+  for (const [name, value] of Object.entries(read<Record<string, string>>(`profile:${account}`, {}))) {
+    const field = profile?.elements.namedItem(name);
+    if (field instanceof HTMLInputElement && field.type === 'checkbox') field.checked = value === 'on';
+    else if (field instanceof HTMLInputElement || field instanceof HTMLSelectElement) field.value = value;
+  }
+  profile?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const status = profile.querySelector('[role="status"]');
+    const fields = new FormData(profile);
+    if (!fields.has('offers')) fields.set('offers', 'off');
+    if (!status) return;
+    try {
+      write(`profile:${account}`, Object.fromEntries(fields));
+      status.textContent = '會員資料已儲存在這個瀏覽器。';
+    } catch {
+      status.textContent = '無法儲存，請再試一次。';
+    }
+  });
+  password?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(password);
+    const status = password.querySelector('[role="status"]');
+    if (!status) return;
+    if (data.get('next') !== data.get('confirm')) {
+      status.textContent = '兩次輸入的新密碼不一致。';
+      return;
+    }
+    status.textContent = '變更流程示範完成。此展示站無帳號驗證服務。';
+    password.reset();
+  });
+</script>

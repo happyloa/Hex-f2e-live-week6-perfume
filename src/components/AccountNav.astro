@@ -1,0 +1,15 @@
+---
+const sections = [
+  ['profile', '/account/', '會員資料修改'],
+  ['orders', '/account/orders/', '訂單查詢'],
+  ['returns', '/account/returns/', '退／換貨申請'],
+] as const;
+interface Props { active?: typeof sections[number][0] }
+const { active = 'profile' } = Astro.props;
+---
+<nav class="text-[#848484]" aria-label="會員中心">
+  <p class="mb-7 hidden text-lead font-medium store:block">會員中心</p>
+  <div class="flex flex-wrap justify-between gap-x-2 gap-y-4 store:flex-col store:items-start store:gap-6">
+    {sections.map(([id, href, label]) => <a href={href} aria-current={id === active ? 'page' : undefined} class="font-medium underline-offset-4 hover:text-brand aria-[current=page]:decoration-brand aria-[current=page]:underline">{label}</a>)}
+  </div>
+</nav>

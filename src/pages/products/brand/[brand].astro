@@ -1,0 +1,8 @@
+---
+import CatalogPage from '../../../components/CatalogPage.astro';
+import { brands, products } from '../../../data/catalog';
+export function getStaticPaths() {
+  return brands.map(([brand]) => ({ params: { brand }, props: { brand, items: products.filter((product) => product.brand === brand) } }));
+}
+---
+<CatalogPage {...Astro.props} />

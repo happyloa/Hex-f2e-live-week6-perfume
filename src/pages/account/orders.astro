@@ -1,0 +1,37 @@
+---
+import AccountPage from '../../layouts/AccountPage.astro';
+---
+<AccountPage title="訂單查詢" active="orders">
+  <div data-orders>
+    <div data-empty><p>目前沒有示範訂單。</p><a href="/products/" class="button mt-5">探索商品</a></div>
+    <ul class="space-y-3" aria-label="訂單記錄"></ul>
+  </div>
+</AccountPage>
+<script>
+  import { money } from '../../data/catalog';
+  import { savedOrders } from '../../scripts/orders';
+  const root = document.querySelector('[data-orders]');
+  const list = root?.querySelector('ul');
+  const empty = root?.querySelector<HTMLElement>('[data-empty]');
+  const dates = new Intl.DateTimeFormat('zh-TW', { dateStyle: 'medium', timeZone: 'Asia/Taipei' });
+  const orders = savedOrders();
+  if (empty) empty.hidden = orders.length > 0;
+  list?.replaceChildren(...orders.map((order) => {
+    const row = document.createElement('li');
+    const details = document.createElement('details');
+    details.className = 'rounded-field border border-panel p-4';
+    const title = document.createElement('summary');
+    title.className = 'font-medium text-brand';
+    title.textContent = `${order.id}　${dates.format(new Date(order.date))}　${money(order.total)}`;
+    const items = document.createElement('ul');
+    items.className = 'mt-3 space-y-1';
+    for (const item of order.items) {
+      const line = document.createElement('li');
+      line.textContent = `${item.name} × ${item.quantity}`;
+      items.append(line);
+    }
+    details.append(title, items);
+    row.append(details);
+    return row;
+  }));
+</script>

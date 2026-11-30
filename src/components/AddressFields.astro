@@ -1,0 +1,20 @@
+---
+interface Props { group: 'contact' | 'shipping'; title: string }
+const { group, title } = Astro.props;
+const id = (suffix: string) => `${group}-${suffix}`;
+const cities = ['高雄市', '台北市', '新北市', '桃園市', '台中市', '台南市', '其他'];
+const districts = ['鹽埕區', '中正區', '板橋區', '桃園區', '西區', '中西區', '其他'];
+---
+<fieldset class="profile-row">
+  <legend class="sr-only">{title}</legend>
+  <label for={id('region')} class="profile-label">{title}</label>
+  <div class="grid gap-2">
+    <select id={id('region')} name={id('region')} class:list={['field text-form store:max-w-[160px]', group === 'contact' ? 'max-w-[170px]' : 'max-w-[160px]']}><option>台灣及離島</option><option>海外</option></select>
+    <div class="flex gap-2.5 store:gap-2">
+      <select name={id('city')} aria-label={`${title}縣市`} class="field w-20 px-1.5 text-form store:w-40">{cities.map((city) => <option>{city}</option>)}</select>
+      <select name={id('district')} aria-label={`${title}區域`} class="field w-20 px-1.5 text-form store:w-40">{districts.map((district) => <option>{district}</option>)}</select>
+    </div>
+    <input name={id('address')} aria-label={`${title}街道地址`} autocomplete={`${group === 'shipping' ? 'shipping' : 'billing'} street-address`} class="field" placeholder="請輸入地址" />
+    {group === 'contact' && <label class="mt-1 flex items-center gap-1"><input name="offers" type="checkbox" checked class="size-[15px] accent-brand" />我願意收到最新優惠情報</label>}
+  </div>
+</fieldset>

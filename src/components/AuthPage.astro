@@ -1,0 +1,58 @@
+---
+import Site from '../layouts/Site.astro';
+import { photo } from '../data/catalog';
+interface Props { mode: 'login' | 'register' | 'reset' }
+const { mode } = Astro.props;
+const title = { login: 'Log in', register: '註冊會員', reset: '忘記密碼' }[mode];
+---
+<Site title={title} brandNav>
+  <section class="shell grid gap-7 pt-10 pb-[106px] store:grid-cols-[minmax(0,2.086fr)_minmax(0,1fr)] store:items-center store:gap-grid store:pt-20 store:pb-[82px]">
+    <div class="h-[220px] overflow-hidden store:h-auto store:aspect-square">
+      <img src={photo('login1')} alt="雙手捧著琥珀色香水" width="730" height="730" fetchpriority="high" class="cover" />
+    </div>
+    <div class:list={['relative', mode === 'login' && 'store:-translate-y-[13px]']}>
+      <h1 class="section-title mb-3" lang={mode === 'login' ? 'en' : undefined}>{title}</h1>
+      {mode === 'reset' && <p class="mb-4 text-brand">輸入會員信箱以示範重設流程。</p>}
+      <form method="post" data-auth={mode} class="text-body-ink">
+        {mode === 'register' && <label class="mb-5 block">會員姓名<input name="name" autocomplete="name" required class="field mt-0.5" /></label>}
+        <label class="block" for="auth-email">{mode === 'login' ? '帳號' : '電子信箱'}</label>
+        <input id="auth-email" type="email" name="email" placeholder="email@example.com" autocomplete="email" required class="field mt-0.5" />
+        {mode !== 'reset' && <>
+          <label for="auth-password" class="mt-5 block">密碼</label>
+          <input id="auth-password" type="password" name="password" placeholder="Password" autocomplete={mode === 'login' ? 'current-password' : 'new-password'} minlength={mode === 'register' ? 8 : undefined} required class="field mt-0.5" />
+        </>}
+        <div class="mt-9 flex flex-wrap items-center justify-between gap-2">
+          <a class="font-medium text-brand hover:underline" href={mode === 'login' ? '/forgot-password/' : '/login/'}>{mode === 'login' ? '忘記密碼' : '返回登入'}</a>
+          <div class="flex gap-2">
+            {mode === 'login' && <a class="button button-outline w-[65px] px-0" href="/register/">註冊</a>}
+            <button class:list={['button', mode === 'login' && 'w-[65px] px-0']} type="submit">{{ login: '登入', register: '建立帳號', reset: '示範重設' }[mode]}</button>
+          </div>
+        </div>
+        <p role="status" class="feedback absolute mt-3"></p>
+      </form>
+    </div>
+  </section>
+</Site>
+<script>
+  import { write } from '../scripts/store';
+  const form = document.querySelector<HTMLFormElement>('[data-auth]');
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const mode = form.dataset.auth;
+    const status = form.querySelector('[role="status"]');
+    if (!status) return;
+    if (mode === 'reset') {
+      status.textContent = '重設流程示範完成。此展示站無郵件服務。';
+      return;
+    }
+    const data = new FormData(form);
+    const email = String(data.get('email')).trim().toLowerCase();
+    try {
+      if (mode === 'register') write(`profile:${email}`, { name: String(data.get('name')), email });
+      write('session', email);
+      location.assign('/account/');
+    } catch {
+      status.textContent = '無法建立瀏覽器工作階段。';
+    }
+  });
+</script>

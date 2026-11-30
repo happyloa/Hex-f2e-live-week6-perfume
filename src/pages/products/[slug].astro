@@ -1,0 +1,56 @@
+---
+import Site from '../../layouts/Site.astro';
+import Icon from '../../components/Icon.astro';
+import { brandName, money, photo, products, type Product } from '../../data/catalog';
+
+export function getStaticPaths() {
+  return products.map((product) => ({ params: { slug: product.id }, props: { product } }));
+}
+interface Props { product: Product }
+const { product } = Astro.props;
+const reference = product.id === 'chanel-no5';
+const description = product.description ?? `${brandName(product.brand)} 香氛系列。探索 ${product.name} 的氣味與瓶身設計。`;
+---
+<Site title={product.name} description={description} brandNav>
+  <article class="shell grid gap-7 py-10 store:grid-cols-[minmax(0,2.086fr)_minmax(0,1fr)] store:gap-x-grid store:gap-y-grid store:pt-20 store:pb-[60px]">
+    <div class="h-[220px] overflow-hidden store:col-start-1 store:row-start-1 store:h-[460px]" data-detail-hero>
+      <img src={photo(reference ? 'product1' : product.image)} alt={product.name} width="730" height="460" fetchpriority="high" class="cover" />
+    </div>
+    <div class="store:col-start-2 store:row-start-1 store:row-span-3" data-detail-copy>
+      <h1 class="section-title" lang="en">{product.name}</h1>
+      <p class:list={['font-tc text-lead font-light', reference && 'min-h-[90px]']}>{description}</p>
+      <p class="mt-8 text-lead font-light" lang="en">{money(product.price)}</p>
+      <div data-quantity-group class="mt-3 grid h-[50px] grid-cols-[minmax(0,16fr)_minmax(0,19fr)]">
+        <label class="sr-only" for="quantity">商品數量</label>
+        <div class="relative min-w-0">
+          <select id="quantity" name="quantity" disabled={product.soldOut} class="size-full appearance-none rounded-l-field border border-brand bg-white px-4 text-body text-body-ink">
+            {Array.from({ length: 10 }, (_, i) => <option value={i + 1}>{i + 1}</option>)}
+          </select>
+          <span aria-hidden="true" class="pointer-events-none absolute top-1/2 right-3 grid -translate-y-1/2 gap-0.5 text-[#373a3c]">
+            <span class="border-x-[3px] border-b-[4px] border-x-transparent"></span>
+            <span class="border-x-[3px] border-t-[4px] border-x-transparent"></span>
+          </span>
+        </div>
+        <button type="button" data-add={product.id} disabled={product.soldOut} class="button rounded-l-none">{product.soldOut ? '已售完' : '加入購物車'}</button>
+      </div>
+      <button type="button" data-wishlist={product.id} aria-pressed="false" class="mt-2 flex items-center hover:text-brand aria-pressed:text-brand-hover">
+        <Icon name="heart" class="text-brand-icon" /><span data-wishlist-label>加入我的收藏</span>
+      </button>
+      <section class="mt-10 store:mt-20">
+        <h2 class="font-medium">商品購買須知</h2>
+        <p class="mt-2 min-h-[192px] font-tc font-light">產品因拍攝關係顏色可能略有差異，實際以廠商出貨為主。<br />商品情境照為示意用，僅商品主體不包含其他配件，請以規格內容物為主。<br />D’Perfume 盡可能確保所列商品備貨充足，但偶爾仍會有產品售罄的情況。如您所訂購的商品庫存不足，我們將盡快以電子郵件通知您。任何訂單變動均會在訂單總額與出貨訊息內更新。</p>
+      </section>
+      <section class="mt-5">
+        <h2 class="font-medium">退換貨須知</h2>
+        <p class="mt-2 min-h-[96px] font-tc font-light">依《消費者保護法》的規定，於全站購物皆享有商品到貨【七日猶豫期】（含例假日）之權益。若收到的商品有任何問題，可於猶豫期內申請退貨。</p>
+      </section>
+    </div>
+    {reference && <>
+      <div class="mt-3 grid grid-cols-1 gap-4 store:col-start-1 store:row-start-2 store:mt-0 store:grid-cols-2 store:gap-grid" data-reveal>
+        <img src={photo('product2')} alt="CHANEL N°5 瓶身與外盒" class="cover h-[640px]" width="350" height="640" loading="lazy" />
+        <img src={photo('product3')} alt="白色布料上的 CHANEL N°5 香水" class="cover h-[640px]" width="350" height="640" loading="lazy" />
+      </div>
+      <img src={photo('product1')} alt="CHANEL N°5 香水瓶特寫" class="cover -mt-3 h-[460px] store:col-start-1 store:row-start-3 store:mt-0" width="730" height="460" loading="lazy" data-reveal />
+    </>}
+  </article>
+</Site>

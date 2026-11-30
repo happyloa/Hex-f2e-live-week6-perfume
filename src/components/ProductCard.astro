@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro';
+import { brandName, money, photo, productLink, type Product } from '../data/catalog';
+
+interface Props { product: Product; prototype?: boolean; index?: number }
+const { product, prototype = false, index = 0 } = Astro.props;
+const name = prototype ? 'Poppy & Barley' : product.name;
+const brand = prototype ? 'Jo Malone' : brandName(product.brand);
+const price = prototype ? 1380 : product.price;
+const original = prototype ? 1580 : product.original;
+const image = product.id === 'chanel-no5' ? 'chanel-card' : product.id === 'chloe-signature' ? 'chloe-card' : product.image;
+const positions: Record<string, string> = {
+  products1: 'center 56%', index6: 'center bottom', products3: 'center 32%', products4: 'center 32%',
+  products5: 'center 38%', products8: 'center top', products10: 'center 33%', index3: 'left center', products12: '40% center',
+};
+---
+<article class="min-w-0" data-reveal>
+  <a href={productLink(product.id)} class="group block" aria-label={`查看 ${product.name}`}>
+    <div class="relative aspect-square overflow-hidden bg-panel">
+      <img src={photo(image)} alt={product.name} width="255" height="255" loading={index < 4 ? 'eager' : 'lazy'} decoding="async" class="cover transition-transform duration-500 group-hover:scale-[1.045]" style={{ objectPosition: positions[image] ?? 'center' }} />
+      {product.soldOut && <span class="absolute inset-0 grid place-items-center bg-black/30 text-white">Sold out</span>}
+    </div>
+    <h2 class:list={['mt-0.5 text-lead leading-[1.5] font-semibold break-words store:text-subtitle', prototype && index >= 8 && 'store:mt-1']} lang="en">{name}</h2>
+  </a>
+  <p class="mt-0.5 text-body font-light store:mt-0" lang="en">{brand}</p>
+  <p class="flex flex-wrap gap-x-2 text-body font-light" lang="en"><span class:list={[prototype && 'min-w-[74px]']}>{money(price)}</span>{original && <del class:list={['text-muted', prototype && index % 4 >= 2 && 'store:hidden']}>{money(original)}</del>}</p>
+  <div class="flex gap-2 text-brand-icon">
+    <button type="button" data-wishlist={product.id} data-product-name={product.name} aria-label={`加入收藏：${product.name}`} aria-pressed="false" class="transition-transform hover:scale-110 aria-pressed:text-brand-hover"><Icon name="heart" /></button>
+    <button type="button" data-add={product.id} disabled={product.soldOut} aria-label={`加入購物車：${product.name}`} class="transition-transform enabled:hover:scale-110"><Icon name="cart" /></button>
+  </div>
+</article>

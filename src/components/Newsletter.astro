@@ -1,0 +1,37 @@
+---
+import { photo } from '../data/catalog';
+---
+<section class="relative isolate h-[600px] overflow-hidden" aria-labelledby="newsletter-title" data-newsletter>
+  <img src={photo('index10')} width="1000" height="1000" alt="" loading="lazy" decoding="async" class="cover absolute inset-0 -z-10 object-left store:object-center" />
+  <div class="shell pt-[312px]">
+    <h2 id="newsletter-title" class="mb-5 font-tc text-heading font-semibold text-muted">記得<br />訂閱以獲取更多資訊！</h2>
+    <form method="post" class="flex h-[60px] max-w-copy overflow-hidden rounded-field border-2 border-brand bg-white focus-within:ring-2 focus-within:ring-brand/40">
+      <label for="newsletter-email" class="sr-only">訂閱電子信箱</label>
+      <input id="newsletter-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required class="min-w-0 flex-1 px-3 text-body font-medium placeholder:text-muted focus:outline-none store:px-4" />
+      <button class="w-[37.5%] shrink-0 bg-brand text-body font-medium text-white transition-colors hover:bg-brand-hover" lang="en">Subscribe</button>
+    </form>
+    <p class="feedback mt-2 max-w-copy" role="status"></p>
+  </div>
+</section>
+<script>
+  import { read, write } from '../scripts/store';
+
+  const section = document.querySelector('[data-newsletter]');
+  section?.querySelector('form')?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const form = event.currentTarget as HTMLFormElement;
+    const email = String(new FormData(form).get('email')).trim().toLowerCase();
+    const status = section.querySelector('[role="status"]');
+    if (!status) return;
+    try {
+      const subscribers = new Set(read<string[]>('subscribers', []));
+      const exists = subscribers.has(email);
+      subscribers.add(email);
+      write('subscribers', [...subscribers]);
+      status.textContent = exists ? '這個信箱已登記。' : '已在這個瀏覽器登記訂閱。';
+      form.reset();
+    } catch {
+      status.textContent = '無法登記，請再試一次。';
+    }
+  });
+</script>

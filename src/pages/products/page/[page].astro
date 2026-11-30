@@ -1,0 +1,11 @@
+---
+import CatalogPage from '../../../components/CatalogPage.astro';
+import { products } from '../../../data/catalog';
+export function getStaticPaths() {
+  return [
+    { params: { page: '2' }, props: { items: products.slice(12, 15), page: 2 } },
+    { params: { page: '3' }, props: { items: products.slice(15), page: 3 } },
+  ];
+}
+---
+<CatalogPage {...Astro.props} />

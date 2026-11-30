@@ -1,0 +1,55 @@
+---
+import Site from '../layouts/Site.astro';
+---
+<Site title="結帳" brandNav>
+  <section class="shell py-10 store:py-20" data-checkout>
+    <h1 class="section-title mb-1">結帳</h1>
+    <p class="mb-8 text-brand">示範訂單會儲存於這個瀏覽器。</p>
+    <div class="grid gap-8 store:grid-cols-[1fr_350px] store:gap-grid">
+      <form method="post" class="grid max-w-copy gap-4">
+        <label>收件人<input class="field mt-1" autocomplete="shipping name" name="name" required /></label>
+        <label>聯絡信箱<input class="field mt-1" type="email" autocomplete="email" name="email" required /></label>
+        <label>配送地址<input class="field mt-1" autocomplete="shipping street-address" name="address" required /></label>
+        <button type="submit" class="button justify-self-start">建立示範訂單</button>
+        <p role="status" class="feedback"></p>
+      </form>
+      <aside aria-label="訂單摘要" class="self-start bg-panel/45 p-5">
+        <h2 class="text-lead font-semibold">訂單摘要</h2>
+        <ul class="my-3 space-y-2"></ul>
+        <p class="flex justify-between gap-4 border-t border-line pt-3"><span>總計</span><strong data-total></strong></p>
+      </aside>
+    </div>
+  </section>
+</Site>
+<script>
+  import { money } from '../data/catalog';
+  import { currentOrderItems, placeOrder, totalFor } from '../scripts/orders';
+  const root = document.querySelector('[data-checkout]');
+  const form = root?.querySelector('form');
+  const status = form?.querySelector('[role="status"]');
+  const lines = root?.querySelector('ul');
+  const total = root?.querySelector('[data-total]');
+  const submit = form?.querySelector('button');
+  function render() {
+    const items = currentOrderItems();
+    if (submit) submit.disabled = !items.length;
+    if (status) status.textContent = items.length ? '' : '購物車目前沒有商品。';
+    if (total) total.textContent = money(totalFor(items));
+    lines?.replaceChildren(...items.map((item) => {
+      const row = document.createElement('li');
+      row.textContent = `${item.name} × ${item.quantity}`;
+      return row;
+    }));
+  }
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    try {
+      if (placeOrder()) location.assign('/account/orders/');
+      else render();
+    } catch {
+      if (status) status.textContent = '無法建立訂單，請再試一次。';
+    }
+  });
+  window.addEventListener('storage', render);
+  render();
+</script>

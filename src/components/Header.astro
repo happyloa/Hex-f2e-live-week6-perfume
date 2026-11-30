@@ -1,0 +1,44 @@
+---
+import Icon from './Icon.astro';
+import { brands } from '../data/catalog';
+interface Props { brandNav?: boolean; activeBrand?: string; member?: boolean }
+const { brandNav = false, activeBrand, member = false } = Astro.props;
+const account = member ? '/account/' : '/login/';
+const accountText = member ? 'Mypage' : 'log in';
+---
+<header class="relative z-20 bg-white">
+  <a class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-40 focus:bg-white focus:p-2" href="#main-content">跳至主要內容</a>
+  <div class="shell flex h-header items-center justify-between" data-header-inner>
+    <a href="/" aria-label="D’Perfume 首頁" class="ml-[5px] store:ml-0">
+      <img src="/images/logo.png" srcset="/images/logo@2x.png 2x" width="128" height="38" alt="D’Perfume" />
+    </a>
+    <nav class:list={['hidden items-center text-lead text-muted store:grid', member ? 'grid-cols-[126px_130px_128px_minmax(93px,max-content)]' : 'grid-cols-[126px_106px_128px_minmax(93px,max-content)]']} aria-label="主要導覽" lang="en">
+      <a href="/products/" class="flex items-center transition-colors hover:text-brand"><Icon name="store" />Product</a>
+      <a href={account} data-account class="flex items-center transition-colors hover:text-brand"><Icon name="user" /><span data-account-label>{accountText}</span></a>
+      <a href="/wishlist/" class="flex items-center transition-colors hover:text-brand"><Icon name="heart" />Wishlist</a>
+      <a href="/cart/" class="flex items-center transition-colors hover:text-brand"><Icon name="cart" />Cart(<span data-cart-count>3</span>)</a>
+    </nav>
+    <div class="-mr-gutter flex h-full items-center text-muted store:hidden">
+      <a href="/cart/" class="relative inline-grid size-12 place-items-center" aria-label="購物車">
+        <Icon name="cart" />
+        <span data-cart-count class="absolute top-3 right-1 min-w-4 rounded-pill bg-brand px-1 text-center text-[12px] leading-[13px] text-white">3</span>
+      </a>
+      <button type="button" class="group grid h-full w-[76px] place-items-center" aria-label="開啟選單" aria-controls="mobile-menu" aria-expanded="false">
+        <Icon name="menu" class="size-8 group-aria-expanded:hidden" />
+        <Icon name="close" class="hidden size-8 group-aria-expanded:block" />
+      </button>
+    </div>
+  </div>
+  <nav id="mobile-menu" hidden class="absolute top-header inset-x-0 bg-menu text-center text-lead text-white shadow-sm store:hidden" aria-label="手機導覽" lang="en">
+    <a href="/products/" class="grid h-header place-items-center border-b border-white/60 hover:bg-brand">Product</a>
+    <a href="/wishlist/" class="grid h-header place-items-center border-b border-white/60 hover:bg-brand">Wishlist</a>
+    <a href="/blog/" class="grid h-header place-items-center border-b border-white/60 hover:bg-brand">Blog</a>
+    <a href="/contact/" class="grid h-header place-items-center border-b border-white/60 hover:bg-brand">Contact</a>
+    <a href={account} data-account class="grid h-header place-items-center hover:bg-brand"><span data-account-label>{accountText}</span></a>
+  </nav>
+  {brandNav && <nav class="hidden bg-brand text-white store:block" aria-label="香氛品牌" lang="en">
+    <div class="shell grid h-[52px] grid-cols-[109px_125px_113px_67px_82px_max-content] items-center text-lead">
+      {brands.map(([id, label]) => <a href={`/products/brand/${id}/`} aria-current={id === activeBrand ? 'page' : undefined} class="underline-offset-4 hover:underline aria-[current=page]:underline">{label}</a>)}
+    </div>
+  </nav>}
+</header>

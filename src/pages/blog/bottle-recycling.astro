@@ -1,0 +1,19 @@
+---
+import Site from '../../layouts/Site.astro';
+import { photo } from '../../data/catalog';
+---
+<Site title="Bottle-Recycling">
+  <article class="shell py-10 store:py-20">
+    <div class="mx-auto max-w-[730px]">
+      <a class="text-link" href="/blog/">香氛誌</a>
+      <h1 class="section-title mt-2" lang="en">Bottle-Recycling</h1>
+      <p class="mt-2 text-lead font-light">給用完的香水瓶下一次使用的機會。</p>
+      <img src={photo('index9')} width="730" height="410" alt="透光的香水玻璃瓶" class="mt-6 h-[clamp(15rem,44vw,25.625rem)] w-full object-cover" />
+      <h2 class="mt-8 text-subtitle font-semibold">處理瓶身與瓶蓋</h2>
+      <p class="mt-2 font-light">先確認瓶內是否還有液體。可拆開的瓶蓋與噴頭應分開，並依所在地的回收指引確認玻璃、金屬與塑膠的分類。密封或難拆的瓶身可以先向回收據點詢問。</p>
+      <h2 class="mt-6 text-subtitle font-semibold">讓玻璃瓶再使用</h2>
+      <p class="mt-2 font-light">完整的瓶身也能留作展示或小花器。若想詢問品牌的空瓶回收方式，可透過聯絡頁留下問題。</p>
+      <a href="/contact/" class="button mt-6">聯絡我們</a>
+    </div>
+  </article>
+</Site>
