@@ -29,11 +29,11 @@ const accountText = member ? 'Mypage' : 'log in';
       </button>
     </div>
   </div>
-  <nav id="mobile-menu" hidden class="absolute top-header inset-x-0 bg-menu text-center text-lead text-white shadow-sm store:hidden" aria-label="手機導覽" lang="en">
-    <a href="/products/" class="grid h-header place-items-center border-b border-white/60 hover:bg-brand">Product</a>
-    <a href="/wishlist/" class="grid h-header place-items-center border-b border-white/60 hover:bg-brand">Wishlist</a>
-    <a href="/blog/" class="grid h-header place-items-center border-b border-white/60 hover:bg-brand">Blog</a>
-    <a href="/contact/" class="grid h-header place-items-center border-b border-white/60 hover:bg-brand">Contact</a>
+  <nav id="mobile-menu" hidden class="absolute top-header inset-x-0 bg-menu text-center text-lead text-white store:hidden" aria-label="手機導覽" lang="en">
+    <a href="/products/" class="grid h-header place-items-center border-b border-white hover:bg-brand">Product</a>
+    <a href="/wishlist/" class="grid h-header place-items-center border-b border-white hover:bg-brand">Wishlist</a>
+    <a href="/blog/" class="grid h-header place-items-center border-b border-white hover:bg-brand">Blog</a>
+    <a href="/contact/" class="grid h-header place-items-center border-b border-white hover:bg-brand">Contact</a>
     <a href={account} data-account class="grid h-header place-items-center hover:bg-brand"><span data-account-label>{accountText}</span></a>
   </nav>
   {brandNav && <nav class="hidden bg-brand text-white store:block" aria-label="香氛品牌" lang="en">

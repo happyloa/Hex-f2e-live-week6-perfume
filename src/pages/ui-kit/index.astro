@@ -1,0 +1,59 @@
+---
+import Site from '../../layouts/Site.astro';
+import { photo } from '../../data/catalog';
+
+const imageSource = "https://unsplash.com/collections/11580214/d'perfume";
+const iconSource = 'https://material.io/resources/icons/?icon=store&style=baseline';
+const swatches = [
+  { label: '#916019', color: 'bg-brand-icon' },
+  { label: '#8D8D8D', color: 'bg-muted' },
+  { label: '#E0E0E0', color: 'bg-panel' },
+];
+---
+<Site title="UI Kits" bare>
+  <div class="shell flex flex-col gap-12 py-10 xl:relative xl:min-h-[1996px] xl:py-0" lang="en">
+    <h1 class="sr-only">D’Perfume UI Kits</h1>
+    <section class="xl:absolute xl:inset-x-0 xl:top-[60px]" aria-labelledby="kit-fonts">
+      <h2 id="kit-fonts" class="text-display leading-[48px] font-bold">Fonts</h2>
+      <div class="mt-7 grid gap-6 text-heading font-bold store:pl-[95px]">
+        <p class="font-tc leading-[48px] font-semibold" lang="zh-Hant-TW">蘋方-繁</p>
+        <p class="leading-[48px]">SF Pro Text</p>
+      </div>
+    </section>
+
+    <section class="xl:absolute xl:inset-x-0 xl:top-[333px]" aria-labelledby="kit-images">
+      <h2 id="kit-images" class="text-display leading-[48px] font-bold">Images</h2>
+      <div class="mt-5 min-w-0 store:pl-[95px]">
+        <a href={imageSource} class="block text-lead font-bold break-all hover:underline sm:text-heading xl:leading-[48px]">{imageSource}</a>
+        <img src={photo('index3')} alt="米色織物上的香水瓶" width="877" height="555" class="mt-[22px] aspect-[877/555] w-full max-w-[877px] object-cover" />
+      </div>
+    </section>
+
+    <section class="xl:absolute xl:inset-x-0 xl:top-[1106px]" aria-labelledby="kit-colors">
+      <h2 id="kit-colors" class="text-display leading-[48px] font-bold">Color</h2>
+      <ul class="mt-8 grid max-w-[635px] grid-cols-3 gap-gutter store:gap-grid store:pl-[95px]">
+        {swatches.map(({ label, color }) => <li class:list={['aspect-[160/161] w-full max-w-[160px]', color]}><span class="sr-only">{label}</span></li>)}
+      </ul>
+    </section>
+
+    <section class="xl:absolute xl:inset-x-0 xl:top-[1427px]" aria-labelledby="kit-logo">
+      <h2 id="kit-logo" class="text-display leading-[48px] font-bold">Logo</h2>
+      <div class="mt-[18px] flex flex-wrap items-center gap-x-grid gap-y-3 store:pl-[95px]">
+        <div class="min-h-[67px] w-40 pt-[14px]"><img src="/images/logo.png" srcset="/images/logo@2x.png 2x" width="128" height="38" alt="D’Perfume" /></div>
+        <div class="grid min-h-[67px] w-40 justify-items-center bg-[#e6e6e6] pt-[14px]"><img src="/images/logo-white.png" srcset="/images/logo-white@2x.png 2x" width="128" height="38" alt="D’Perfume 白色標誌" /></div>
+      </div>
+    </section>
+
+    <section class="xl:absolute xl:inset-x-0 xl:top-[1625px]" aria-labelledby="kit-icons">
+      <h2 id="kit-icons" class="text-display leading-[48px] font-bold">Icon</h2>
+      <div class="mt-5 min-w-0 store:pl-[95px]">
+        <a href={iconSource} class="block text-lead font-bold break-all hover:underline sm:text-heading xl:leading-[48px] xl:whitespace-nowrap">{iconSource}</a>
+      </div>
+    </section>
+
+    <nav class="flex flex-wrap gap-gutter store:gap-grid xl:absolute xl:inset-x-0 xl:top-[1823px] xl:pl-[285px]" aria-label="Storefront previews">
+      <a href="/" class="grid h-[82px] w-full max-w-[255px] place-items-center rounded-pill border border-menu text-display font-bold transition-colors hover:bg-panel/40">Desktop</a>
+      <a href="/ui-kit/mobile/" class="grid h-[82px] w-full max-w-[255px] place-items-center rounded-pill border border-menu text-display font-bold transition-colors hover:bg-panel/40">Mobile</a>
+    </nav>
+  </div>
+</Site>
