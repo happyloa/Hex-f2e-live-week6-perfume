@@ -48,6 +48,7 @@
 @layer base {
   :root {
     color: var(--color-ink);
+    scrollbar-width: thin;
     scrollbar-color: var(--color-brand-icon) #f3efe8;
   }
   ::selection {
@@ -55,15 +56,15 @@
     color: #fff;
   }
   ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
+    width: 6px;
+    height: 6px;
   }
   ::-webkit-scrollbar-track {
     background: #f3efe8;
   }
   ::-webkit-scrollbar-thumb {
     background: var(--color-brand-icon);
-    border: 2px solid #f3efe8;
+    border: 1px solid #f3efe8;
     border-radius: var(--radius-pill);
   }
   :focus-visible {

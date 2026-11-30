@@ -2,6 +2,8 @@
 
 六角學院切版直播班第六週作業。使用 Astro、Tailwind CSS 和 TypeScript，依 Adobe XD 實作桌面與手機版的香水電商。
 
+[線上展示](https://hex-f2e-live-week6-perfume.piafyoyo06.workers.dev/) · [UI Kits](https://hex-f2e-live-week6-perfume.piafyoyo06.workers.dev/ui-kit/)
+
 ## 本機執行
 
 使用 `.nvmrc` 指定的 Node.js 24。專案支援 Node.js 22.12 以上。
