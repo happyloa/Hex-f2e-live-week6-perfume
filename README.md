@@ -6,7 +6,7 @@
 
 ## 本機執行
 
-使用 `.nvmrc` 指定的 Node.js 24。專案支援 Node.js 22.12 以上。
+使用 `.nvmrc` 指定的 Node.js 24。Astro 7 需要 Node.js 22.23.4 以上。
 
 ```sh
 npm ci
