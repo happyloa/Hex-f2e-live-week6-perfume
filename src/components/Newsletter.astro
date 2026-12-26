@@ -1,14 +1,14 @@
 ---
 import { photo } from '../data/catalog';
 ---
-<section class="relative isolate h-[600px] overflow-hidden" aria-labelledby="newsletter-title" data-newsletter>
-  <img src={photo('index10')} width="1000" height="1000" alt="" loading="lazy" decoding="async" class="cover absolute inset-0 -z-10 object-left store:object-center" />
+<section class="bleed relative isolate h-[600px] overflow-hidden" aria-labelledby="newsletter-title" data-newsletter>
+  <img src={photo('index10')} width="1000" height="1000" alt="" loading="lazy" decoding="async" class="cover absolute inset-y-0 left-0 -z-10 w-screen max-w-none object-left store:object-center" />
   <div class="shell pt-[312px]">
-    <h2 id="newsletter-title" class="mb-5 font-tc text-heading font-semibold text-muted">記得<br />訂閱以獲取更多資訊！</h2>
-    <form method="post" class="flex h-[60px] max-w-copy overflow-hidden rounded-field border-2 border-brand bg-white focus-within:ring-2 focus-within:ring-brand/40">
+    <h2 id="newsletter-title" class="mb-5 text-heading font-semibold text-muted leading-xd">記得<br />訂閱以獲取更多資訊！</h2>
+    <form method="post" class="flex h-[60px] max-w-copy rounded-field focus-within:ring-2 focus-within:ring-brand/40">
       <label for="newsletter-email" class="sr-only">訂閱電子信箱</label>
-      <input id="newsletter-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required class="min-w-0 flex-1 px-3 text-body font-medium placeholder:text-muted focus:outline-none store:px-4" />
-      <button type="submit" disabled class="w-[37.5%] shrink-0 bg-brand text-body font-medium text-white transition-colors hover:bg-brand-hover" lang="en">Subscribe</button>
+      <input id="newsletter-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required class="min-w-0 flex-1 rounded-l-field border-2 border-r-0 border-brand bg-white px-3 text-body font-medium placeholder:text-muted focus:outline-none store:px-3.5" />
+      <button type="submit" disabled class="w-[37.43%] shrink-0 rounded-r-field border-2 border-brand bg-brand text-body font-medium text-white transition-colors hover:border-brand-hover hover:bg-brand-hover" lang="en">Subscribe</button>
     </form>
     <p class="feedback mt-2 max-w-copy" role="status"></p>
   </div>

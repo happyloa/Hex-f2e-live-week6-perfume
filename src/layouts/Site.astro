@@ -1,5 +1,5 @@
 ---
-import '@fontsource-variable/roboto';
+import '@fontsource-variable/inter';
 import '@fontsource-variable/noto-sans-tc';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
@@ -21,15 +21,13 @@ const { title, description = 'D’Perfume 香水電商，探索香氛、品牌�
     {!bare && <Header {brandNav} {activeBrand} {member} />}
     <main class="flex-1" id="main-content" tabindex="-1"><slot /></main>
     {!bare && <Footer />}
-    {!bare && <dialog id="shop-feedback" class="fixed inset-0 m-auto max-w-[calc(100%-30px)] rounded-field bg-white text-brand backdrop:bg-black/[0.502]" aria-labelledby="feedback-title">
+    {!bare && <dialog id="shop-feedback" class="dissolve fixed inset-0 m-auto max-w-[calc(100%-30px)] rounded-field bg-white text-brand backdrop:bg-black/[0.502]" aria-labelledby="feedback-title">
       <form method="dialog" class="flex">
         <button id="feedback-title" data-feedback-title class="min-h-[62px] w-[165px] px-2 text-lead font-semibold store:w-[540px]" aria-description="按下以關閉">已加入購物車</button>
       </form>
     </dialog>}
     <script>
       import '../scripts/site';
-      const modal = document.querySelector<HTMLDialogElement>('#shop-feedback');
-      modal?.addEventListener('click', (event) => { if (event.target === modal) modal.close(); });
     </script>
   </body>
 </html>

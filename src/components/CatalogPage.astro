@@ -14,7 +14,7 @@ const title = brand ? brandName(brand) : 'Product';
       {items.map((product, index) => <ProductCard {product} {index} {prototype} />)}
     </div>
     {!brand && <nav class="mt-11 flex justify-center gap-5 text-lead store:mt-[76px]" aria-label="商品分頁">
-      {[1, 2, 3].map((n) => <a href={n === 1 ? '/products/' : `/products/page/${n}/`} aria-current={page === n ? 'page' : undefined} aria-label={`第 ${n} 頁`} class="grid min-w-[19px] place-items-center underline-offset-4 hover:text-brand aria-[current=page]:text-accent aria-[current=page]:underline">{n}</a>)}
+      {[1, 2, 3].map((n) => <a href={n === 1 ? '/products/' : `/products/page/${n}/`} aria-current={page === n ? 'page' : undefined} aria-label={`第 ${n} 頁`} class="grid min-w-[19px] place-items-center underline-offset-4 hover:text-brand aria-[current=page]:text-accent aria-[current=page]:underline"><span class="leading-xd" lang="en">{n}</span></a>)}
     </nav>}
   </section>
   <Newsletter />

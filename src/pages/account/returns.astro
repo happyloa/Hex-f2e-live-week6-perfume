@@ -4,8 +4,8 @@ import AccountPage from '../../layouts/AccountPage.astro';
 <AccountPage title="退／換貨申請" active="returns">
   <p data-empty class="mb-5">建立示範訂單後，即可在這裡申請退／換貨。<a class="ml-2 text-link" href="/account/orders/">查詢訂單</a></p>
   <form method="post" data-returns hidden class="max-w-copy space-y-4">
-    <label class="block">選擇訂單<select name="order" class="field mt-1" required></select></label>
-    <label class="block">申請類型<select name="type" class="field mt-1" required><option>退貨</option><option>換貨</option></select></label>
+    <label class="block">選擇訂單<select name="order" class="field field-select mt-1" required></select></label>
+    <label class="block">申請類型<select name="type" class="field field-select mt-1" required><option>退貨</option><option>換貨</option></select></label>
     <label class="block">申請原因<textarea name="reason" class="field mt-1" rows="4" required></textarea></label>
     <button type="submit" class="button">送出示範申請</button>
     <p role="status" class="feedback"></p>

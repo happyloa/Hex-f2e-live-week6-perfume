@@ -10,16 +10,16 @@ const title = { login: 'Log in', register: '註冊會員', reset: '忘記密碼'
     <div class="h-[220px] overflow-hidden store:h-auto store:aspect-square">
       <img src={photo('login1')} alt="雙手捧著琥珀色香水" width="730" height="730" fetchpriority="high" class="cover" />
     </div>
-    <div class:list={['relative', mode === 'login' && 'store:-translate-y-[13px]']}>
+    <div class:list={['relative', mode === 'login' && 'store:pb-[26px]']}>
       <h1 class="section-title mb-3" lang={mode === 'login' ? 'en' : undefined}>{title}</h1>
       {mode === 'reset' && <p class="mb-4 text-brand">輸入會員信箱以示範重設流程。</p>}
-      <form method="post" data-auth={mode} class="text-body-ink">
-        {mode === 'register' && <label class="mb-5 block">會員姓名<input name="name" autocomplete="name" required class="field mt-0.5" /></label>}
+      <form method="post" data-auth={mode} class="leading-[22px] text-body-ink">
+        {mode === 'register' && <label class="mb-5 block">會員姓名<input name="name" autocomplete="name" required class="field mt-1" /></label>}
         <label class="block" for="auth-email">{mode === 'login' ? '帳號' : '電子信箱'}</label>
-        <input id="auth-email" type="email" name="email" placeholder="email@example.com" autocomplete="email" required class="field mt-0.5" />
+        <input id="auth-email" type="email" name="email" placeholder="email@example.com" autocomplete="email" required class="field mt-1" />
         {mode !== 'reset' && <>
           <label for="auth-password" class="mt-5 block">密碼</label>
-          <input id="auth-password" type="password" name="password" placeholder="Password" autocomplete={mode === 'login' ? 'current-password' : 'new-password'} minlength={mode === 'register' ? 8 : undefined} required class="field mt-0.5" />
+          <input id="auth-password" type="password" name="password" placeholder="Password" autocomplete={mode === 'login' ? 'current-password' : 'new-password'} minlength={mode === 'register' ? 8 : undefined} required class="field mt-1" />
         </>}
         <div class="mt-9 flex flex-wrap items-center justify-between gap-2">
           <a class="font-medium text-brand hover:underline" href={mode === 'login' ? '/forgot-password/' : '/login/'}>{mode === 'login' ? '忘記密碼' : '返回登入'}</a>

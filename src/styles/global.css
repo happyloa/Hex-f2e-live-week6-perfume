@@ -2,9 +2,8 @@
 
 @theme {
   --font-sans:
-    "SF Pro Text", -apple-system, BlinkMacSystemFont, "Roboto Variable",
+    "SF Pro Text", -apple-system, BlinkMacSystemFont, "Inter Variable",
     "PingFang TC", "Noto Sans TC Variable", sans-serif;
-  --font-tc: "PingFang TC", "Noto Sans TC Variable", sans-serif;
   --color-ink: #000000;
   --color-body-ink: #212529;
   --color-brand: #916000;
@@ -37,12 +36,29 @@
   --text-display: 2.5rem;
   --text-display--line-height: 1.5;
   --breakpoint-store: 57.5rem;
+  --default-transition-duration: 0.3s;
+  --default-transition-timing-function: ease-out;
   --ease-site: cubic-bezier(0.2, 0.65, 0.3, 1);
 }
 
 @utility shell {
   width: min(calc(100% - 2 * var(--spacing-gutter)), var(--container-content));
   margin-inline: auto;
+}
+
+/* XD 的第一行不含上方半行距，CSS 則上下平分。依字型高度（蘋方 1.4、SF Pro 1.2）上移差額，讓基線對齊設計稿。 */
+@utility leading-xd {
+  position: relative;
+  top: calc((1.4em - 1lh) / 2);
+  &:lang(en) {
+    top: calc((1.2em - 1lh) / 2);
+  }
+}
+
+/* 鎖住捲動時，全寬區塊延伸到捲軸原本的位置，內容不位移。 */
+@utility bleed {
+  margin-right: calc(-1 * var(--bleed, 0px));
+  padding-right: var(--bleed, 0px);
 }
 
 @layer base {
@@ -106,6 +122,10 @@
   .field:focus {
     @apply border-brand outline-brand;
   }
+  .field-select {
+    @apply appearance-none bg-position-[right_7px_center] bg-no-repeat pr-5 pl-[7px];
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='4'%3E%3Cpath fill='%23818a91' d='M0 0h6L3 4z'/%3E%3C/svg%3E");
+  }
   .text-link {
     @apply font-semibold text-accent underline-offset-4 hover:underline;
   }
@@ -113,7 +133,7 @@
     @apply h-full w-full object-cover;
   }
   .section-title {
-    @apply text-heading font-bold;
+    @apply text-heading font-bold leading-xd;
   }
   .feedback {
     @apply text-note font-medium text-brand;
@@ -124,9 +144,39 @@
   .profile-row {
     @apply grid min-w-0 grid-cols-[90px_minmax(0,1fr)] items-start store:grid-cols-[95px_minmax(0,350px)];
   }
+  .profile-row input.field {
+    @apply px-[9px];
+  }
   .profile-label {
     @apply pt-[7px];
   }
+  .dissolve,
+  .dissolve::backdrop {
+    transition:
+      opacity 0.3s ease-out,
+      display 0.3s allow-discrete,
+      overlay 0.3s allow-discrete;
+  }
+  .dissolve[hidden],
+  dialog.dissolve:not([open]),
+  dialog.dissolve:not([open])::backdrop {
+    opacity: 0;
+  }
+  .dissolve[hidden] {
+    pointer-events: none;
+  }
+  @starting-style {
+    .dissolve,
+    .dissolve::backdrop {
+      opacity: 0;
+    }
+  }
+}
+
+html:has(dialog[open], #mobile-menu:not([hidden])) {
+  --bleed: var(--scrollbar-width);
+  overflow: hidden;
+  padding-right: var(--bleed);
 }
 
 .js-reveal [data-reveal] {
@@ -142,10 +192,20 @@
     translate 0.65s var(--ease-site);
 }
 
+main {
+  animation: dissolve-in 0.3s ease-out;
+}
+@keyframes dissolve-in {
+  from {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
-  *::after {
+  *::after,
+  *::backdrop {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;

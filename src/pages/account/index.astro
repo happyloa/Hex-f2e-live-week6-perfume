@@ -8,8 +8,8 @@ import Icon from '../../components/Icon.astro';
   <div class="shell grid gap-10 py-10 store:grid-cols-[160fr_635fr_255fr] store:gap-grid store:pt-20 store:pb-[60px]">
     <AccountNav />
     <aside class="text-form store:col-start-3 store:row-start-1" aria-label="會員摘要">
-      <p class="flex items-center"><Icon name="user" class="mr-px text-ink" /><span>會員編碼</span><span class="ml-1 text-lead font-medium text-muted">T00020080615</span></p>
-      <dl class="mt-[18px] grid grid-cols-[95px_1fr] gap-y-4">
+      <p class="flex flex-wrap items-center"><Icon name="user" class="mr-px text-ink" /><span class="whitespace-nowrap">會員編碼</span><span class="ml-1.5 text-lead leading-6 font-medium text-muted">T00020080615</span></p>
+      <dl class="mt-6 grid grid-cols-[95px_1fr] gap-y-4">
         <dt><a href="/cart/" class="hover:text-brand">購物車</a></dt><dd>56</dd>
         <dt><a href="/wishlist/" class="hover:text-brand">我的收藏</a></dt><dd>23</dd>
         <dt><a href="/account/orders/" class="hover:text-brand">完成訂單</a></dt><dd>8</dd>
@@ -18,12 +18,12 @@ import Icon from '../../components/Icon.astro';
       </dl>
       <p class="text-note tracking-[-0.02em] text-[#a5a5a5] xl:whitespace-nowrap">新戶輸入邀請碼即可獲贈紅利點數1000點</p>
     </aside>
-    <div class="store:col-start-2 store:row-start-1" data-member>
+    <div class="store:col-start-2 store:row-start-1">
       <h1 class="profile-heading">個人資料修改</h1>
-      <form method="post" data-profile class="relative mt-[13px] grid gap-5 text-form">
-        <div class="profile-row"><span>會員帳號</span><span data-member-email class="px-[11px] break-all">email@example.com</span></div>
+      <form method="post" data-profile class="relative mt-[15px] grid gap-5 text-form">
+        <div class="profile-row leading-[22px]"><span>會員帳號</span><span data-member-email class="break-all store:px-2.5">email@example.com</span></div>
         <label class="profile-row"><span class="profile-label">會員姓名</span><input name="name" autocomplete="name" class="field" /></label>
-        <label class="profile-row"><span class="profile-label">會員性別</span><select name="gender" class="field w-[59px] px-[7px] text-form"><option>女</option><option>男</option><option>其他</option></select></label>
+        <label class="profile-row"><span class="profile-label">會員性別</span><select name="gender" class="field field-select field-sizing-content w-fit min-w-[59px] text-form bg-position-[right_10px_center] pl-[15px]"><option>女</option><option>男</option><option>其他</option></select></label>
         <label class="profile-row"><span class="profile-label">電子信箱</span><input name="email" type="email" autocomplete="email" class="field" placeholder="email@example.com" /></label>
         <label class="profile-row"><span class="profile-label">手機號碼</span><input name="phone" type="tel" autocomplete="tel" class="field" /></label>
         <AddressFields group="contact" title="聯絡地址" />

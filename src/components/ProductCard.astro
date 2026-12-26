@@ -20,10 +20,10 @@ const positions: Record<string, string> = {
       <img src={photo(image)} alt={product.name} width="255" height="255" loading={index < 4 ? 'eager' : 'lazy'} decoding="async" class="cover transition-transform duration-500 group-hover:scale-[1.045]" style={{ objectPosition: positions[image] ?? 'center' }} />
       {product.soldOut && <span class="absolute inset-0 grid place-items-center bg-black/30 text-white">Sold out</span>}
     </div>
-    <h2 class:list={['mt-0.5 text-lead leading-[1.5] font-semibold break-words store:text-subtitle', prototype && index >= 8 && 'store:mt-1']} lang="en">{name}</h2>
+    <h2 class:list={['mt-0.5 text-lead font-semibold break-words leading-xd store:text-subtitle', prototype && index >= 8 && 'store:mt-1']} lang="en">{name}</h2>
   </a>
-  <p class="mt-0.5 text-body font-light store:mt-0" lang="en">{brand}</p>
-  <p class="flex flex-wrap gap-x-2 text-body font-light" lang="en"><span class:list={[prototype && 'min-w-[74px]']}>{money(price)}</span>{original && <del class:list={['text-muted', prototype && index % 4 >= 2 && 'store:hidden']}>{money(original)}</del>}</p>
+  <p class="mt-0.5 text-body font-light leading-xd store:mt-0" lang="en">{brand}</p>
+  <p class="flex flex-wrap gap-x-2 text-body font-light leading-xd" lang="en"><span class:list={[prototype && 'min-w-[74px]']}>{money(price)}</span>{original && <del class:list={['text-muted', prototype && index % 4 >= 2 && 'store:hidden']}>{money(original)}</del>}</p>
   <div class="flex gap-2 text-brand-icon">
     <button type="button" data-wishlist={product.id} data-product-name={product.name} aria-label={`加入收藏：${product.name}`} aria-pressed="false" class="transition-transform hover:scale-110 aria-pressed:text-brand-hover"><Icon name="heart" /></button>
     <button type="button" data-add={product.id} disabled={product.soldOut} aria-label={`加入購物車：${product.name}`} class="transition-transform enabled:hover:scale-110"><Icon name="cart" /></button>
