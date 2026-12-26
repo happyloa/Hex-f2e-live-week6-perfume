@@ -1,10 +1,10 @@
 ---
 import AccountNav from '../components/AccountNav.astro';
 import Site from './Site.astro';
-interface Props { title: string; active: 'orders' | 'returns' }
-const { title, active } = Astro.props;
+interface Props { title: string; description: string; active: 'orders' | 'returns' }
+const { title, description, active } = Astro.props;
 ---
-<Site {title} brandNav member>
+<Site {title} {description} brandNav member>
   <div class="shell grid gap-10 py-10 store:grid-cols-[160px_minmax(0,1fr)] store:gap-grid store:py-20">
     <AccountNav {active} />
     <section>

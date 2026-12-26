@@ -5,8 +5,9 @@ interface Props { mode: 'cart' | 'wishlist' }
 const { mode } = Astro.props;
 const isCart = mode === 'cart';
 const title = isCart ? '購物車' : '我的收藏';
+const description = isCart ? '查看 D’Perfume 購物車，調整商品數量後前往結帳。' : '查看收藏的 D’Perfume 商品，並加入購物車。';
 ---
-<Site {title} brandNav>
+<Site {title} {description} brandNav>
   <section data-collection={mode} class="shell py-10 store:py-20">
     <h1 class="section-title mb-6 border-b border-panel pb-4">{title}</h1>
     <ul data-items class="divide-y divide-panel"></ul>
@@ -23,13 +24,13 @@ const title = isCart ? '購物車' : '我的收藏';
       <li class="grid grid-cols-[5rem_minmax(0,1fr)] gap-x-4 gap-y-3 py-5 sm:grid-cols-[7rem_minmax(0,1fr)_auto] sm:items-center sm:gap-x-grid">
         <a data-link class="block aspect-square overflow-hidden bg-panel"><img data-image alt="" width="112" height="112" class="cover" /></a>
         <div>
-          <p data-brand class="text-note text-muted" lang="en"></p>
+          <p data-brand class="text-note font-light" lang="en"></p>
           <a data-link data-name class="block text-lead font-semibold hover:text-brand" lang="en"></a>
           <p data-price class="font-light"></p>
         </div>
         <div class="col-start-2 flex flex-wrap items-center gap-x-4 gap-y-2 sm:col-start-3">
           {isCart ? <label class="flex items-center gap-2 text-note">數量<input data-quantity type="number" min="1" max="99" step="1" required class="field w-18" /></label> :
-            <button type="button" data-add class="button button-outline" aria-label="加入購物車"><Icon name="cart" />加入購物車</button>}
+            <button type="button" data-add class="button button-outline"><Icon name="cart" /><span data-add-label>加入購物車</span></button>}
           <button type="button" data-remove class="text-brand hover:underline">移除</button>
         </div>
       </li>
@@ -77,7 +78,13 @@ const title = isCart ? '購物車' : '我的收藏';
         quantity.dataset.item = id;
         total += quantities[id] * product.price;
       }
-      if (add) { add.dataset.add = id; add.disabled = product.soldOut ?? false; }
+      if (add) {
+        const label = add.querySelector('[data-add-label]');
+        if (label && product.soldOut) label.textContent = '已售完';
+        add.dataset.add = id;
+        add.disabled = product.soldOut ?? false;
+        add.setAttribute('aria-label', `${label?.textContent}：${product.name}`);
+      }
       if (remove) { remove.dataset.remove = id; remove.setAttribute('aria-label', `移除 ${product.name}`); }
       content.append(row);
     }
@@ -92,11 +99,16 @@ const title = isCart ? '購物車' : '我的收藏';
 
   list?.addEventListener('click', (event) => {
     if (!(event.target instanceof Element)) return;
-    const id = event.target.closest<HTMLButtonElement>('button[data-remove]')?.dataset.remove;
+    const button = event.target.closest<HTMLButtonElement>('button[data-remove]');
+    const id = button?.dataset.remove;
     if (!id) return;
+    const index = [...list.querySelectorAll('[data-remove]')].indexOf(button);
     try {
       if (isCart) setQuantity(id, 0);
       else toggleWishlist(id);
+      // 原本的按鈕已移除，焦點移到遞補的商品或空狀態的連結。
+      const remaining = list.querySelectorAll<HTMLElement>('[data-remove]');
+      (remaining[Math.min(index, remaining.length - 1)] ?? empty?.querySelector('a'))?.focus();
       if (status) status.textContent = '已移除商品。';
     } catch {
       if (status) status.textContent = '無法更新，請再試一次。';

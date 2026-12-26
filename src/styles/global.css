@@ -173,13 +173,16 @@
   }
 }
 
+/* !important 用來蓋過 site.ts 寫在 html 上的 overflow-y。 */
 html:has(dialog[open], #mobile-menu:not([hidden])) {
   --bleed: var(--scrollbar-width);
-  overflow: hidden;
+  overflow: hidden !important;
   padding-right: var(--bleed);
 }
 
+/* 淡入的位移不當作捲動錨點，避免 Firefox 在頁尾跟著往上捲。 */
 .js-reveal [data-reveal] {
+  overflow-anchor: none;
   opacity: 0;
   translate: 0 0.875rem;
 }
@@ -207,7 +210,8 @@ main {
   *::after,
   *::backdrop {
     animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+    /* 需為 0s，否則解除捲動鎖定時 html 的右邊距會晚一格歸零，讓頁面跳動。 */
+    transition-duration: 0s !important;
     scroll-behavior: auto !important;
   }
   .js-reveal [data-reveal] {

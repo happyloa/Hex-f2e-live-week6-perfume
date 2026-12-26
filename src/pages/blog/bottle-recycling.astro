@@ -2,10 +2,10 @@
 import Site from '../../layouts/Site.astro';
 import { photo } from '../../data/catalog';
 ---
-<Site title="Bottle-Recycling">
+<Site title="Bottle-Recycling" description="香水瓶回收前如何分開瓶蓋、噴頭與玻璃，以及完整瓶身的再利用方式。">
   <article class="shell py-10 store:py-20">
     <div class="mx-auto max-w-[730px]">
-      <a class="text-link" href="/blog/">香氛誌</a>
+      <a class="text-link text-brand" href="/blog/">香氛誌</a>
       <h1 class="section-title mt-2" lang="en">Bottle-Recycling</h1>
       <p class="mt-2 text-lead font-light">給用完的香水瓶下一次使用的機會。</p>
       <img src={photo('index9')} width="730" height="410" alt="透光的香水玻璃瓶" class="mt-6 h-[clamp(15rem,44vw,25.625rem)] w-full object-cover" />

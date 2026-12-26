@@ -4,8 +4,13 @@ import { photo } from '../data/catalog';
 interface Props { mode: 'login' | 'register' | 'reset' }
 const { mode } = Astro.props;
 const title = { login: 'Log in', register: '註冊會員', reset: '忘記密碼' }[mode];
+const description = {
+  login: '登入 D’Perfume 示範會員，查看會員資料、訂單與退／換貨申請。',
+  register: '註冊 D’Perfume 示範會員，資料只保存在目前的瀏覽器。',
+  reset: '示範 D’Perfume 會員重設密碼的流程，不會寄送郵件。',
+}[mode];
 ---
-<Site title={title} brandNav>
+<Site {title} {description} brandNav>
   <section class="shell grid gap-7 pt-10 pb-[106px] store:grid-cols-[minmax(0,2.086fr)_minmax(0,1fr)] store:items-center store:gap-grid store:pt-20 store:pb-[82px]">
     <div class="h-[220px] overflow-hidden store:h-auto store:aspect-square">
       <img src={photo('login1')} alt="雙手捧著琥珀色香水" width="730" height="730" fetchpriority="high" class="cover" />
@@ -18,7 +23,7 @@ const title = { login: 'Log in', register: '註冊會員', reset: '忘記密碼'
         <label class="block" for="auth-email">{mode === 'login' ? '帳號' : '電子信箱'}</label>
         <input id="auth-email" type="email" name="email" placeholder="email@example.com" autocomplete="email" required class="field mt-1" />
         {mode !== 'reset' && <>
-          <label for="auth-password" class="mt-5 block">密碼</label>
+          <label for="auth-password" class="mt-5 block">{mode === 'register' ? '密碼（至少 8 個字元）' : '密碼'}</label>
           <input id="auth-password" type="password" name="password" placeholder="Password" autocomplete={mode === 'login' ? 'current-password' : 'new-password'} minlength={mode === 'register' ? 8 : undefined} required class="field mt-1" />
         </>}
         <div class="mt-9 flex flex-wrap items-center justify-between gap-2">
@@ -42,7 +47,7 @@ const title = { login: 'Log in', register: '註冊會員', reset: '忘記密碼'
     const status = form.querySelector('[role="status"]');
     if (!status) return;
     if (mode === 'reset') {
-      status.textContent = '重設流程示範完成。此展示站無郵件服務。';
+      status.textContent = '重設流程示範完成。此展示站不會寄送郵件。';
       return;
     }
     const data = new FormData(form);
@@ -52,7 +57,7 @@ const title = { login: 'Log in', register: '註冊會員', reset: '忘記密碼'
       write('session', email);
       location.assign('/account/');
     } catch {
-      status.textContent = '無法建立瀏覽器工作階段。';
+      status.textContent = '無法在這個瀏覽器登入，請再試一次。';
     }
   });
   form?.querySelector('button[type="submit"]')?.removeAttribute('disabled');

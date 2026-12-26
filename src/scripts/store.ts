@@ -32,17 +32,19 @@ export const commerce = () =>
     cart: initialCart,
     orders: [],
   });
-export const cart = () => commerce().cart;
+export const cart = () =>
+  Object.fromEntries(
+    Object.entries(commerce().cart).filter(([id]) => catalog.has(id)),
+  );
 export const wishlist = (): string[] => read("wishlist", []);
 
 export function setQuantity(id: string, quantity: number) {
   if (!Number.isFinite(quantity)) return;
-  const state = commerce();
-  const items = { ...state.cart };
+  const items = cart();
   if (quantity <= 0) delete items[id];
   else if (catalog.has(id) && !catalog.get(id)?.soldOut)
     items[id] = Math.min(99, Math.floor(quantity));
-  write("commerce", { ...state, cart: items });
+  write("commerce", { ...commerce(), cart: items });
 }
 
 export function toggleWishlist(id: string) {

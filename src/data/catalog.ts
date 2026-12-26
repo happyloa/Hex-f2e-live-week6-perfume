@@ -12,12 +12,14 @@ export const chanelDescription =
 
 export const products = [
   {
-    id: "signature-noir",
-    name: "Signature Noir",
-    brand: "zara",
+    id: "nectarine-blossom",
+    name: "Nectarine Blossom & Honey",
+    brand: "jo-malone",
     image: "products1",
     price: 1380,
     original: 1580,
+    description:
+      "Jo Malone 古龍水，以油桃花與蜂蜜命名，方正的玻璃瓶搭配銀色瓶蓋。",
   },
   {
     id: "poppy-and-barley",
@@ -26,6 +28,7 @@ export const products = [
     image: "index6",
     price: 1380,
     original: 1580,
+    description: "Jo Malone 古龍水，以罌粟花與大麥命名，細長瓶身搭配銀色瓶蓋。",
   },
   {
     id: "chance",
@@ -33,20 +36,23 @@ export const products = [
     brand: "chanel",
     image: "products3",
     price: 3680,
+    description: "CHANEL 香水，圓形玻璃瓶透出淡金色香水。",
   },
   {
-    id: "gabrielle-essence",
-    name: "Gabrielle Essence",
-    brand: "chanel",
+    id: "linterdit",
+    name: "L’Interdit",
+    brand: "givenchy",
     image: "products4",
     price: 4680,
+    description: "Givenchy 香水，透明玻璃瓶盛裝淺粉色香水。",
   },
   {
-    id: "n19",
-    name: "CHANEL N°19",
-    brand: "chanel",
+    id: "seoul",
+    name: "Seoul",
+    brand: "zara",
     image: "products5",
-    price: 3980,
+    price: 1280,
+    description: "ZARA 香水，以首爾為名，淡藍色方瓶搭配黑色瓶蓋。",
   },
   {
     id: "chanel-no5",
@@ -62,6 +68,7 @@ export const products = [
     brand: "chanel",
     image: "products7",
     price: 4380,
+    description: "CHANEL 香水，黑色瓶身搭配金框標籤。",
   },
   {
     id: "addict",
@@ -69,6 +76,7 @@ export const products = [
     brand: "dior",
     image: "products8",
     price: 3980,
+    description: "Dior 香水，直立方瓶搭配黑色瓶蓋。",
   },
   {
     id: "gingembre",
@@ -76,13 +84,15 @@ export const products = [
     brand: "serge-lutens",
     image: "index3",
     price: 4580,
+    description: "Serge Lutens 香水，以生薑、肉桂與木質調帶出溫暖微辛的氣息。",
   },
   {
-    id: "wood-sage",
-    name: "Wood Sage & Sea Salt",
-    brand: "jo-malone",
+    id: "oolang-infini",
+    name: "Oolang Infini",
+    brand: "atelier-cologne",
     image: "products10",
     price: 3280,
+    description: "Atelier Cologne 香水，透明玻璃瓶搭配銀色瓶蓋。",
   },
   {
     id: "chloe-signature",
@@ -90,6 +100,7 @@ export const products = [
     brand: "chloe",
     image: "products11",
     price: 3580,
+    description: "Chloé 香水，簡潔的白色瓶身。",
   },
   {
     id: "miss-dior",
@@ -97,6 +108,7 @@ export const products = [
     brand: "dior",
     image: "products12",
     price: 4280,
+    description: "Dior 香水，透明方瓶盛裝淡金色香水。",
   },
   {
     id: "gabrielle",
@@ -104,6 +116,7 @@ export const products = [
     brand: "chanel",
     image: "index2",
     price: 4680,
+    description: "CHANEL 香水，結合茉莉、依蘭依蘭、橙花與格拉斯晚香玉的花香。",
   },
   {
     id: "body-wash",
@@ -111,6 +124,7 @@ export const products = [
     brand: "curology",
     image: "index7",
     price: 1580,
+    description: "Curology 身體清潔用品，簡潔的白色直筒瓶身。",
   },
   {
     id: "apple-cider",
@@ -119,6 +133,7 @@ export const products = [
     image: "index8",
     price: 1580,
     soldOut: true,
+    description: "Tonik 蘋果醋膠囊，白色方瓶包裝。",
   },
   {
     id: "bottle-no5",
@@ -126,6 +141,7 @@ export const products = [
     brand: "chanel",
     image: "product1",
     price: 4980,
+    description: "CHANEL N°5 淡香精，透明方瓶搭配白色標籤。",
   },
   {
     id: "n5-leau",
@@ -133,6 +149,7 @@ export const products = [
     brand: "chanel",
     image: "product2",
     price: 4580,
+    description: "CHANEL N°5 淡香水，透明方瓶附白色外盒。",
   },
   {
     id: "n5-beige",
@@ -140,6 +157,7 @@ export const products = [
     brand: "chanel",
     image: "product3",
     price: 4580,
+    description: "CHANEL N°5 Eau Première 香水，修長的透明瓶身。",
   },
 ] satisfies Product[];
 
@@ -150,14 +168,19 @@ export interface Product {
   image: string;
   price: number;
   original?: number;
-  description?: string;
+  description: string;
   soldOut?: boolean;
 }
 
 export const brandName = (id: string) =>
   brands.find(([key]) => key === id)?.[1] ??
   (
-    { "serge-lutens": "Serge Lutens", tonik: "Tonik" } as Record<string, string>
+    {
+      "atelier-cologne": "Atelier Cologne",
+      givenchy: "Givenchy",
+      "serge-lutens": "Serge Lutens",
+      tonik: "Tonik",
+    } as Record<string, string>
   )[id] ??
   id;
 export const catalog = new Map<string, Product>(

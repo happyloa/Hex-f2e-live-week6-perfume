@@ -5,11 +5,13 @@ import ProductCard from './ProductCard.astro';
 import { brandName, type Product } from '../data/catalog';
 interface Props { items: Product[]; page?: number; brand?: string; prototype?: boolean }
 const { items, page = 1, brand, prototype = false } = Astro.props;
-const title = brand ? brandName(brand) : 'Product';
+const heading = brand ? brandName(brand) : 'Product';
+const title = page > 1 ? `${heading} 第 ${page} 頁` : heading;
+const description = brand ? `瀏覽 D’Perfume 的 ${heading} 商品，並加入購物車或收藏。` : `瀏覽 D’Perfume 全部商品，第 ${page} 頁，共 3 頁。`;
 ---
-<Site title={title} brandNav activeBrand={brand}>
+<Site {title} {description} brandNav activeBrand={brand}>
   <section class="shell pt-[42px] pb-10 store:pt-20 store:pb-[60px]" aria-labelledby="catalog-title">
-    <h1 id="catalog-title" class:list={brand ? 'section-title mb-8' : 'sr-only'}>{title}</h1>
+    <h1 id="catalog-title" class:list={brand ? 'section-title mb-8' : 'sr-only'}>{heading}</h1>
     <div class="grid grid-cols-2 gap-x-gutter gap-y-7 store:grid-cols-4 store:gap-x-grid store:gap-y-14">
       {items.map((product, index) => <ProductCard {product} {index} {prototype} />)}
     </div>

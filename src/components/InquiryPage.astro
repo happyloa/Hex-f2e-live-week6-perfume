@@ -5,13 +5,14 @@ interface Props { mode: 'contact' | 'training' }
 const { mode } = Astro.props;
 const training = mode === 'training';
 const title = training ? '免費線上保養課程' : '聯絡我們';
+const intro = training ? '了解如何存放香水、清潔瓶身，以及讓香氛保持穩定。' : '想詢問香氛、訂單或瓶身回收？請留下你的問題。';
 ---
-<Site {title}>
+<Site {title} description={intro}>
   <section class="shell grid gap-8 py-10 store:grid-cols-2 store:gap-grid store:py-20">
     <div class="h-[300px] store:h-[520px]"><img src={photo(training ? 'index5' : 'index9')} alt="" width="555" height="520" class="cover" /></div>
     <div class="store:mx-auto store:w-full store:max-w-copy">
       <h1 class="section-title mb-2">{title}</h1>
-      <p class="mb-5 font-light">{training ? '了解如何存放香水、清潔瓶身，以及讓香氛保持穩定。' : '想詢問香氛、訂單或瓶身回收？請留下你的問題。'}</p>
+      <p class="mb-5 font-light text-pretty">{intro}</p>
       <form method="post" data-inquiry={mode} class="space-y-4">
         <label class="block">姓名<input name="name" autocomplete="name" class="field mt-1" required /></label>
         <label class="block">電子信箱<input name="email" type="email" autocomplete="email" class="field mt-1" required /></label>

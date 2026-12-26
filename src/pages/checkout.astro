@@ -1,17 +1,21 @@
 ---
 import Site from '../layouts/Site.astro';
 ---
-<Site title="結帳" brandNav>
+<Site title="結帳" description="填寫收件資料並建立 D’Perfume 示範訂單，不會收款。" brandNav>
   <section class="shell py-10 store:py-20" data-checkout>
-    <h1 class="section-title mb-1">結帳</h1>
-    <p class="mb-8 text-brand">示範訂單會儲存於這個瀏覽器。</p>
-    <div class="grid gap-8 store:grid-cols-[1fr_350px] store:gap-grid">
-      <form method="post" class="grid max-w-copy gap-4">
+    <h1 class="section-title mb-6 border-b border-panel pb-4">結帳</h1>
+    <div data-empty hidden>
+      <p>購物車目前沒有商品，無法結帳。</p>
+      <a href="/products/" class="button mt-5">探索商品</a>
+    </div>
+    <div data-content class="grid gap-8 store:grid-cols-[minmax(0,2.086fr)_minmax(0,1fr)] store:gap-grid">
+      <form method="post" class="grid content-start gap-4 sm:grid-cols-2 sm:gap-x-grid">
+        <p class="text-brand text-pretty sm:col-span-2">示範訂單只會儲存在這個瀏覽器，不會收款或出貨。</p>
         <label>收件人<input class="field mt-1" autocomplete="shipping name" name="name" required /></label>
         <label>聯絡信箱<input class="field mt-1" type="email" autocomplete="email" name="email" required /></label>
-        <label>配送地址<input class="field mt-1" autocomplete="shipping street-address" name="address" required /></label>
-        <button type="submit" disabled class="button justify-self-start">建立示範訂單</button>
-        <p role="status" class="feedback"></p>
+        <label class="sm:col-span-2">配送地址<input class="field mt-1" autocomplete="shipping street-address" name="address" required /></label>
+        <button type="submit" disabled class="button justify-self-start sm:col-span-2">建立示範訂單</button>
+        <p role="status" class="feedback sm:col-span-2"></p>
       </form>
       <aside aria-label="訂單摘要" class="self-start bg-panel/45 p-5">
         <h2 class="text-lead font-semibold">訂單摘要</h2>
@@ -23,29 +27,29 @@ import Site from '../layouts/Site.astro';
 </Site>
 <script>
   import { money } from '../data/catalog';
-  import { currentOrderItems, placeOrder, totalFor } from '../scripts/orders';
+  import { currentOrderItems, itemRow, placeOrder, totalFor } from '../scripts/orders';
   const root = document.querySelector('[data-checkout]');
   const form = root?.querySelector('form');
   const status = form?.querySelector('[role="status"]');
+  const empty = root?.querySelector<HTMLElement>('[data-empty]');
+  const content = root?.querySelector<HTMLElement>('[data-content]');
   const lines = root?.querySelector('ul');
   const total = root?.querySelector('[data-total]');
   const submit = form?.querySelector('button');
   function render() {
     const items = currentOrderItems();
     if (submit) submit.disabled = !items.length;
-    if (status) status.textContent = items.length ? '' : '購物車目前沒有商品。';
+    if (empty) empty.hidden = items.length > 0;
+    if (content) content.hidden = !items.length;
     if (total) total.textContent = money(totalFor(items));
-    lines?.replaceChildren(...items.map((item) => {
-      const row = document.createElement('li');
-      row.textContent = `${item.name} × ${item.quantity}`;
-      return row;
-    }));
+    lines?.replaceChildren(...items.map(itemRow));
   }
   form?.addEventListener('submit', (event) => {
     event.preventDefault();
     try {
-      if (placeOrder()) location.assign('/account/orders/');
-      else render();
+      if (!placeOrder()) return render();
+      sessionStorage.setItem('dperfume:placed', 'true');
+      location.assign('/account/orders/');
     } catch {
       if (status) status.textContent = '無法建立訂單，請再試一次。';
     }

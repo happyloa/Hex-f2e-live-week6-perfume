@@ -1,7 +1,7 @@
 ---
 import Site from '../../layouts/Site.astro';
 import Icon from '../../components/Icon.astro';
-import { brandName, money, photo, products, type Product } from '../../data/catalog';
+import { money, photo, products, type Product } from '../../data/catalog';
 
 export function getStaticPaths() {
   return products.map((product) => ({ params: { slug: product.id }, props: { product } }));
@@ -9,16 +9,15 @@ export function getStaticPaths() {
 interface Props { product: Product }
 const { product } = Astro.props;
 const reference = product.id === 'chanel-no5';
-const description = product.description ?? `${brandName(product.brand)} 香氛系列。探索 ${product.name} 的氣味與瓶身設計。`;
 ---
-<Site title={product.name} description={description} brandNav>
+<Site title={product.name} description={product.description} brandNav>
   <article class="shell grid gap-7 py-10 store:grid-cols-[minmax(0,2.086fr)_minmax(0,1fr)] store:gap-x-grid store:gap-y-grid store:pt-20 store:pb-[60px]">
-    <div class="h-[220px] overflow-hidden store:col-start-1 store:row-start-1 store:h-[460px]">
-      <img src={photo(reference ? 'product1' : product.image)} alt={product.name} width="730" height="460" fetchpriority="high" class="cover" />
+    <div class:list={['h-[220px] overflow-hidden store:col-start-1 store:row-start-1', reference ? 'store:h-[460px]' : 'store:aspect-square store:h-auto']}>
+      <img src={photo(reference ? 'product1' : product.image)} alt={product.name} width="730" height={reference ? 460 : 730} fetchpriority="high" class="cover" />
     </div>
-    <div class="store:col-start-2 store:row-start-1 store:row-span-3">
+    <div class:list={['store:col-start-2 store:row-start-1', reference && 'store:row-span-3']}>
       <h1 class="section-title" lang="en">{product.name}</h1>
-      <p class:list={['text-lead font-light leading-xd', reference && 'min-h-[90px]']}>{description}</p>
+      <p class:list={['text-lead font-light leading-xd', reference && 'min-h-[90px]']}>{product.description}</p>
       <p class="mt-8 text-lead font-light leading-xd" lang="en">{money(product.price)}</p>
       <div data-quantity-group class="mt-3 grid h-[50px] grid-cols-[minmax(0,16fr)_minmax(0,19fr)]">
         <label class="sr-only" for="quantity">商品數量</label>
@@ -38,11 +37,11 @@ const description = product.description ?? `${brandName(product.brand)} 香氛�
       </button>
       <section class="mt-10 store:mt-20">
         <h2 class="font-medium">商品購買須知</h2>
-        <p class="mt-2 min-h-[192px] font-light leading-xd">產品因拍攝關係顏色可能略有差異，實際以廠商出貨為主。<br />商品情境照為示意用，僅商品主體不包含其他配件，請以規格內容物為主。<br />D’Perfume 盡可能確保所列商品備貨充足，但偶爾仍會有產品售罄的情況。如您所訂購的商品庫存不足，我們將盡快以電子郵件通知您。任何訂單變動均會在訂單總額與出貨訊息內更新。</p>
+        <p class:list={['mt-2 font-light leading-xd', reference && 'min-h-[192px]']}>產品因拍攝關係顏色可能略有差異，實際以廠商出貨為主。<br />商品情境照為示意用，僅商品主體不包含其他配件，請以規格內容物為主。<br />D’Perfume 盡可能確保所列商品備貨充足，但偶爾仍會有產品售罄的情況。如您所訂購的商品庫存不足，我們將盡快以電子郵件通知您。任何訂單變動均會在訂單總額與出貨訊息內更新。</p>
       </section>
       <section class="mt-5">
         <h2 class="font-medium">退換貨須知</h2>
-        <p class="mt-2 min-h-[96px] font-light leading-xd">依《消費者保護法》的規定，於全站購物皆享有商品到貨【七日猶豫期】（含例假日）之權益。若收到的商品有任何問題，可於猶豫期內申請退貨。</p>
+        <p class:list={['mt-2 font-light leading-xd', reference && 'min-h-[96px]']}>依《消費者保護法》的規定，於全站購物皆享有商品到貨【七日猶豫期】（含例假日）之權益。若收到的商品有任何問題，可於猶豫期內申請退貨。</p>
       </section>
     </div>
     {reference && <>

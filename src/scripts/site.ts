@@ -10,10 +10,10 @@ const feedback = document.querySelector<HTMLDialogElement>("#shop-feedback");
 // 鎖住捲動時補回捲軸寬度，避免版面位移。
 function reserveScrollbar() {
   const root = document.documentElement;
-  root.style.setProperty(
-    "--scrollbar-width",
-    `${innerWidth - root.clientWidth}px`,
-  );
+  const width = innerWidth - root.clientWidth;
+  root.style.setProperty("--scrollbar-width", `${width}px`);
+  // 關閉時若捲軸要重新判斷，頁面會先以較寬的版面計算高度，停在頁尾時就會往上跳。
+  root.style.overflowY = width ? "scroll" : "";
 }
 
 // 按下與放開都在背景上才關閉，從內容拖曳到背景不算。
@@ -46,7 +46,7 @@ menu?.addEventListener("click", (event) => {
 // 選單的 ::before 是透明背景層，點擊時 target 為選單本身。
 onBackdropClick(menu, () => {
   setMenu(false);
-  menuButton?.focus();
+  menuButton?.focus({ preventScroll: true });
 });
 // 矮視窗的選單可以捲動，Firefox 不會把只露出一部分的連結捲到完整位置。
 menu?.addEventListener("focusin", ({ target }) => {
@@ -55,7 +55,7 @@ menu?.addEventListener("focusin", ({ target }) => {
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && menu && !menu.hidden) {
     setMenu(false);
-    menuButton?.focus();
+    menuButton?.focus({ preventScroll: true });
   }
 });
 matchMedia("(min-width: 57.5rem)").addEventListener("change", () =>
